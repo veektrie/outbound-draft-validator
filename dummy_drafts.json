@@ -1,0 +1,41 @@
+[
+  {
+    "id": "draft-pass",
+    "row_id": "dummy-row-1",
+    "text": "Maya, saw ExampleCo Demo is hiring platform engineers, 3 open roles noted on 2026-12-01. Worth a short look at how teams keep that signal tied to a record?",
+    "claims": {
+      "company": "ExampleCo Demo",
+      "domain": "exampleco.invalid",
+      "signal_type": "hiring platform engineers",
+      "signal_date": "2026-12-01",
+      "person_name": "Maya Demo",
+      "person_title": "Head of Platform"
+    }
+  },
+  {
+    "id": "draft-fail-invented-signal",
+    "row_id": "dummy-row-1",
+    "text": "Maya, congrats to ExampleCo Demo on the funding round in March. Teams usually rebuild outbound right after a raise.",
+    "claims": {
+      "company": "ExampleCo Demo",
+      "domain": "exampleco.invalid",
+      "signal_type": "funding round",
+      "signal_date": "2026-03-01",
+      "person_name": "Maya Demo",
+      "person_title": "Head of Platform"
+    }
+  },
+  {
+    "id": "draft-fail-invented-number",
+    "row_id": "dummy-row-1",
+    "text": "Maya, with ExampleCo Demo at 240 employees and a verified email on file, I can send the teardown price today.",
+    "claims": {
+      "company": "ExampleCo Demo",
+      "domain": "exampleco.invalid",
+      "signal_type": "hiring platform engineers",
+      "signal_date": "2026-12-01",
+      "person_name": "Maya Demo",
+      "person_title": "Head of Platform"
+    }
+  }
+]

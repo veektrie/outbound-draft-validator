@@ -1,0 +1,32 @@
+$ python3 validator.py; echo exit:$?
+Validator run on dummy data only. No real company, person, or client data.
+
+draft-pass: PASS
+  - all checked facts match the source row
+
+draft-fail-invented-signal: FAIL
+  - signal_type mismatch: draft says 'funding round', source row says 'hiring platform engineers'
+  - signal_date mismatch: draft says '2026-03-01', source row says '2026-12-01'
+
+draft-fail-invented-number: FAIL
+  - unsupported number(s) in draft text: 240
+  - draft claims a verified email, source row says not verified
+  - price or teardown term not allowed by source row: price, teardown
+
+Exit code: 1 if any draft fails, so a send step can stop on FAIL.
+exit:1
+
+$ python3 -m unittest discover -v
+test_allowed_number_and_price_terms_pass_when_source_allows (test_validator.TestValidator.test_allowed_number_and_price_terms_pass_when_source_allows) ... ok
+test_clean_draft_passes (test_validator.TestValidator.test_clean_draft_passes) ... ok
+test_empty_text_fails_closed (test_validator.TestValidator.test_empty_text_fails_closed) ... ok
+test_invented_number_verified_email_and_price_fail (test_validator.TestValidator.test_invented_number_verified_email_and_price_fail) ... ok
+test_invented_signal_fails (test_validator.TestValidator.test_invented_signal_fails) ... ok
+test_missing_claim_fails_closed (test_validator.TestValidator.test_missing_claim_fails_closed) ... ok
+test_missing_source_field_fails_closed (test_validator.TestValidator.test_missing_source_field_fails_closed) ... ok
+test_unsupported_number_word_fails (test_validator.TestValidator.test_unsupported_number_word_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
