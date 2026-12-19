@@ -1,5 +1,37 @@
 [
   {
+    "email_verified": true,
+    "email_status": "verified",
+    "price_terms_allowed": false,
+    "lawful_basis": "legitimate_interest",
+    "suppressed": false,
+    "opted_out": false,
+    "sending_domain": "send.strata-demo.invalid",
+    "infrastructure": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "mailbox": {
+      "warmup_complete": true,
+      "daily_cap": 40,
+      "planned_volume": 25
+    },
+    "sender_name": "Alex Demo",
+    "postal_address": "1 Demo Street, Lagos",
+    "reference_date": "2026-12-10",
+    "label": "dummy row, invented for this worked example",
+    "tech_stack": [
+      "hubspot",
+      "clay"
+    ],
+    "allowed_proof": [],
+    "allowed_competitors": [],
+    "competitors": [
+      "RivalSeq Demo"
+    ],
+    "allowed_link_domains": [],
+    "allowed_dates": [],
     "row_id": "dummy-row-1",
     "company": "ExampleCo Demo",
     "domain": "exampleco.invalid",
@@ -7,12 +39,227 @@
     "signal_date": "2026-12-01",
     "person_name": "Maya Demo",
     "person_title": "Head of Platform",
-    "email_verified": false,
+    "email": "maya@exampleco.invalid",
     "allowed_numbers": [
       3
     ],
-    "price_terms_allowed": false,
-    "label": "dummy row, invented for this worked example",
     "open_roles": 3
+  },
+  {
+    "email_verified": true,
+    "email_status": "verified",
+    "price_terms_allowed": false,
+    "lawful_basis": "legitimate_interest",
+    "suppressed": false,
+    "opted_out": false,
+    "sending_domain": "send.strata-demo.invalid",
+    "infrastructure": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "mailbox": {
+      "warmup_complete": true,
+      "daily_cap": 40,
+      "planned_volume": 25
+    },
+    "sender_name": "Alex Demo",
+    "postal_address": "1 Demo Street, Lagos",
+    "reference_date": "2026-12-10",
+    "label": "dummy row, invented for this worked example",
+    "tech_stack": [
+      "hubspot",
+      "clay"
+    ],
+    "allowed_proof": [],
+    "allowed_competitors": [],
+    "competitors": [
+      "RivalSeq Demo"
+    ],
+    "allowed_link_domains": [],
+    "allowed_dates": [],
+    "row_id": "dummy-row-2",
+    "company": "Ledgerly Demo",
+    "domain": "ledgerly.invalid",
+    "signal_type": "funding round announced",
+    "signal_date": "2026-12-05",
+    "person_name": "Tunde Demo",
+    "person_title": "VP Revenue",
+    "email": "tunde@ledgerly.invalid",
+    "allowed_numbers": []
+  },
+  {
+    "email_verified": true,
+    "email_status": "verified",
+    "price_terms_allowed": false,
+    "lawful_basis": "legitimate_interest",
+    "suppressed": false,
+    "opted_out": false,
+    "sending_domain": "send.strata-demo.invalid",
+    "infrastructure": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "mailbox": {
+      "warmup_complete": true,
+      "daily_cap": 40,
+      "planned_volume": 25
+    },
+    "sender_name": "Alex Demo",
+    "postal_address": "1 Demo Street, Lagos",
+    "reference_date": "2026-12-10",
+    "label": "dummy row, invented for this worked example",
+    "tech_stack": [
+      "hubspot",
+      "clay"
+    ],
+    "allowed_proof": [],
+    "allowed_competitors": [],
+    "competitors": [
+      "RivalSeq Demo"
+    ],
+    "allowed_link_domains": [],
+    "allowed_dates": [],
+    "row_id": "dummy-row-3",
+    "company": "Cartloop Demo",
+    "domain": "cartloop.invalid",
+    "signal_type": "adopted hubspot as crm",
+    "signal_date": "2026-11-28",
+    "person_name": "Sara Demo",
+    "person_title": "Head of Growth",
+    "email": "sara@cartloop.invalid",
+    "allowed_numbers": []
+  },
+  {
+    "email_verified": true,
+    "email_status": "verified",
+    "price_terms_allowed": false,
+    "lawful_basis": "legitimate_interest",
+    "suppressed": true,
+    "opted_out": true,
+    "sending_domain": "send.strata-demo.invalid",
+    "infrastructure": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "mailbox": {
+      "warmup_complete": true,
+      "daily_cap": 40,
+      "planned_volume": 25
+    },
+    "sender_name": "Alex Demo",
+    "postal_address": "1 Demo Street, Lagos",
+    "reference_date": "2026-12-10",
+    "label": "dummy row, invented for this worked example",
+    "tech_stack": [
+      "hubspot",
+      "clay"
+    ],
+    "allowed_proof": [],
+    "allowed_competitors": [],
+    "competitors": [
+      "RivalSeq Demo"
+    ],
+    "allowed_link_domains": [],
+    "allowed_dates": [],
+    "row_id": "dummy-row-4",
+    "company": "Oldlead Demo",
+    "domain": "oldlead.invalid",
+    "signal_type": "hiring account executives",
+    "signal_date": "2026-12-02",
+    "person_name": "Peter Demo",
+    "person_title": "Sales Director",
+    "email": "peter@oldlead.invalid",
+    "allowed_numbers": [
+      2
+    ]
+  },
+  {
+    "email_verified": false,
+    "email_status": "catch_all",
+    "price_terms_allowed": false,
+    "lawful_basis": "legitimate_interest",
+    "suppressed": false,
+    "opted_out": false,
+    "sending_domain": "send.strata-demo.invalid",
+    "infrastructure": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "mailbox": {
+      "warmup_complete": true,
+      "daily_cap": 40,
+      "planned_volume": 25
+    },
+    "sender_name": "Alex Demo",
+    "postal_address": "1 Demo Street, Lagos",
+    "reference_date": "2026-12-10",
+    "label": "dummy row, invented for this worked example",
+    "tech_stack": [
+      "hubspot",
+      "clay"
+    ],
+    "allowed_proof": [],
+    "allowed_competitors": [],
+    "competitors": [
+      "RivalSeq Demo"
+    ],
+    "allowed_link_domains": [],
+    "allowed_dates": [],
+    "row_id": "dummy-row-5",
+    "company": "StaleCo Demo",
+    "domain": "staleco.invalid",
+    "signal_type": "opened a lagos office",
+    "signal_date": "2026-08-01",
+    "person_name": "Ngozi Demo",
+    "person_title": "Operations Lead",
+    "email": "info@staleco.invalid",
+    "allowed_numbers": []
+  },
+  {
+    "email_verified": true,
+    "email_status": "verified",
+    "price_terms_allowed": false,
+    "lawful_basis": "legitimate_interest",
+    "suppressed": false,
+    "opted_out": false,
+    "sending_domain": "send.strata-demo.invalid",
+    "infrastructure": {
+      "spf": "pass",
+      "dkim": "pass",
+      "dmarc": "pass"
+    },
+    "mailbox": {
+      "warmup_complete": true,
+      "daily_cap": 40,
+      "planned_volume": 25
+    },
+    "sender_name": "Alex Demo",
+    "postal_address": "1 Demo Street, Lagos",
+    "reference_date": "2026-12-10",
+    "label": "dummy row, invented for this worked example",
+    "tech_stack": [
+      "hubspot",
+      "clay"
+    ],
+    "allowed_proof": [],
+    "allowed_competitors": [],
+    "competitors": [
+      "RivalSeq Demo"
+    ],
+    "allowed_link_domains": [],
+    "allowed_dates": [],
+    "row_id": "dummy-row-6",
+    "company": "Freightway Demo",
+    "domain": "freightway.invalid",
+    "signal_type": "new vp of sales started",
+    "signal_date": "2026-12-03",
+    "person_name": "Liam Demo",
+    "person_title": "VP of Sales",
+    "email": "liam@freightway.invalid",
+    "allowed_numbers": []
   }
 ]

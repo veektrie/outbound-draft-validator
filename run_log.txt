@@ -1,32 +1,182 @@
 $ python3 validator.py; echo exit:$?
 Validator run on dummy data only. No real company, person, or client data.
 
-draft-pass: PASS
-  - all checked facts match the source row
+draft-pass-hiring-a: PASS score 100/100 grade A decision SEND
+  categories: fact_accuracy 30/30, personalisation 15/15, deliverability 20/20, readability 10/10, cta 10/10, compliance 15/15
+  - all checked facts match the source row, no rule fired
+  Score 100/100, grade A. Every checked fact matches the source row and no rule fired. Send gate: SEND.
 
-draft-fail-invented-signal: FAIL
-  - signal_type mismatch: draft says 'funding round', source row says 'hiring platform engineers'
-  - signal_date mismatch: draft says '2026-03-01', source row says '2026-12-01'
+draft-pass-hiring-b: PASS score 100/100 grade A decision SEND
+  categories: fact_accuracy 30/30, personalisation 15/15, deliverability 20/20, readability 10/10, cta 10/10, compliance 15/15
+  - all checked facts match the source row, no rule fired
+  Score 100/100, grade A. Every checked fact matches the source row and no rule fired. Send gate: SEND.
 
-draft-fail-invented-number: FAIL
-  - unsupported number(s) in draft text: 240
-  - draft claims a verified email, source row says not verified
-  - price or teardown term not allowed by source row: price, teardown
+draft-pass-funding: PASS score 100/100 grade A decision SEND
+  categories: fact_accuracy 30/30, personalisation 15/15, deliverability 20/20, readability 10/10, cta 10/10, compliance 15/15
+  - all checked facts match the source row, no rule fired
+  Score 100/100, grade A. Every checked fact matches the source row and no rule fired. Send gate: SEND.
+
+draft-pass-tech-adoption: PASS score 100/100 grade A decision SEND
+  categories: fact_accuracy 30/30, personalisation 15/15, deliverability 20/20, readability 10/10, cta 10/10, compliance 15/15
+  - all checked facts match the source row, no rule fired
+  Score 100/100, grade A. Every checked fact matches the source row and no rule fired. Send gate: SEND.
+
+draft-fail-invented-signal: FAIL score 60/100 grade D decision HOLD
+  categories: fact_accuracy 0/30, personalisation 7/15, deliverability 20/20, readability 8/10, cta 10/10, compliance 15/15
+  [blocker] signal_type mismatch: draft says 'funding round', source row says 'hiring platform engineers'
+      fix: Use the source row value or drop the claim.
+  [blocker] signal_date mismatch: draft says '2026-03-01', source row says '2026-12-01'
+      fix: Use the source row value or drop the claim.
+  [major] draft does not reference the source signal in the body, personalisation is name-and-company only
+      fix: Open on the specific signal, not a generic opener.
+  [minor] body is only 22 words, too thin to carry a signal
+  Score 60/100, grade D. 2 blocker(s), 1 major, 1 minor. Weakest category: fact_accuracy (0/30). Send gate: HOLD.
+
+draft-fail-invented-number: FAIL score 68/100 grade D decision HOLD
+  categories: fact_accuracy 0/30, personalisation 15/15, deliverability 20/20, readability 8/10, cta 10/10, compliance 15/15
+  [blocker] unsupported number(s) in draft text: 240
+      fix: Add the figure to allowed_numbers with a source, or cut it.
+  [blocker] price or teardown term not allowed by source row: price, teardown
+      fix: Commercial terms need approval on the row first.
+  [minor] body is only 24 words, too thin to carry a signal
+  Score 68/100, grade D. 2 blocker(s), 0 major, 1 minor. Weakest category: fact_accuracy (0/30). Send gate: HOLD.
+
+draft-fail-unresolved-token: FAIL score 69/100 grade D decision HOLD
+  categories: fact_accuracy 14/30, personalisation 0/15, deliverability 20/20, readability 10/10, cta 10/10, compliance 15/15
+  [blocker] unresolved personalisation token(s): {{company}}, {{first_name}}
+      fix: Resolve every merge token before the send gate.
+  [major] person first name in source row is not present in draft text
+  [major] proof or outcome claim with no approved proof on the source row
+      fix: Attach approved proof to the row or remove the claim.
+  Score 69/100, grade D. 1 blocker(s), 2 major, 0 minor. Weakest category: personalisation (0/15). Send gate: HOLD.
+
+draft-fail-spammy-fake-re: FAIL score 47/100 grade F decision HOLD
+  categories: fact_accuracy 22/30, personalisation 15/15, deliverability 0/20, readability 8/10, cta 2/10, compliance 0/15
+  [blocker] link shortener used: bit.ly
+      fix: Link the real domain, shorteners hide the destination.
+  [blocker] subject fakes a reply thread with Re: or Fwd:
+      fix: Earn the open honestly, fake threads burn trust and domains.
+  [major] proof or outcome claim with no approved proof on the source row
+      fix: Attach approved proof to the row or remove the claim.
+  [major] spam trigger score 25, copy reads as bulk promotion
+      fix: Cut promotional language, write like a person.
+  [major] three or more ALL CAPS words: URGENT, ACT, NOW
+  [major] 3 exclamation marks in a cold email
+  [major] no call to action found, the draft asks for nothing
+      fix: End on one low-friction question.
+  [minor] subject ends with an exclamation mark
+  Score 47/100, grade F. 2 blocker(s), 5 major, 1 minor. Weakest category: deliverability (0/20). Send gate: HOLD.
+
+draft-fail-long-no-cta: FAIL score 82/100 grade B decision HOLD
+  categories: fact_accuracy 30/30, personalisation 15/15, deliverability 20/20, readability 0/10, cta 2/10, compliance 15/15
+  [major] body is 210 words, over the 175 word cold ceiling
+      fix: Cut to one observation, one implication, one ask.
+  [major] average sentence is 26 words, hard to scan on a phone
+  [major] no call to action found, the draft asks for nothing
+      fix: End on one low-friction question.
+  [minor] reading ease 44.0, dense for a cold skim
+  [minor] one wall of text over 80 words, break it up
+  Score 82/100, grade B. 0 blocker(s), 3 major, 2 minor. Weakest category: readability (0/10). Send gate: HOLD.
+
+draft-fail-missing-footer: FAIL score 89/100 grade B decision HOLD
+  categories: fact_accuracy 30/30, personalisation 15/15, deliverability 20/20, readability 10/10, cta 10/10, compliance 4/15
+  [major] no opt-out line in body or footer
+      fix: Add a plain opt-out line a person can act on.
+  [minor] no postal address in the footer
+  Score 89/100, grade B. 0 blocker(s), 1 major, 1 minor. Weakest category: compliance (4/15). Send gate: HOLD.
+
+draft-fail-suppressed: FAIL score 85/100 grade B decision HOLD
+  categories: fact_accuracy 30/30, personalisation 15/15, deliverability 20/20, readability 10/10, cta 10/10, compliance 0/15
+  [blocker] recipient is suppressed or has opted out, do not send
+      fix: Suppression beats every other signal. Remove and log.
+  Score 85/100, grade B. 1 blocker(s), 0 major, 0 minor. Weakest category: compliance (0/15). Send gate: HOLD.
+
+draft-fail-stale-role-inbox: FAIL score 82/100 grade B decision HOLD
+  categories: fact_accuracy 22/30, personalisation 15/15, deliverability 10/20, readability 10/10, cta 10/10, compliance 15/15
+  [major] signal is 131 days old, too stale to present as current
+      fix: Refresh the signal or frame it as history.
+  [major] recipient is a role inbox (info@staleco.invalid), not a person
+  [minor] catch-all domain, verification cannot confirm the mailbox
+  Score 82/100, grade B. 0 blocker(s), 2 major, 1 minor. Weakest category: deliverability (10/20). Send gate: HOLD.
+
+draft-fail-flattery-proof-tool: FAIL score 64/100 grade D decision HOLD
+  categories: fact_accuracy 0/30, personalisation 9/15, deliverability 20/20, readability 10/10, cta 10/10, compliance 15/15
+  [blocker] unsupported number(s) in draft text: 40
+      fix: Add the figure to allowed_numbers with a source, or cut it.
+  [major] proof or outcome claim with no approved proof on the source row
+      fix: Attach approved proof to the row or remove the claim.
+  [major] tool(s) mentioned but not in source row tech stack: salesforce
+      fix: Verify the stack on the row before naming tools.
+  [minor] generic flattery or filler phrase(s): love what you are doing, impressive growth, hope this email finds you well
+      fix: Replace flattery with the specific observation.
+  Score 64/100, grade D. 1 blocker(s), 2 major, 1 minor. Weakest category: fact_accuracy (0/30). Send gate: HOLD.
+
+draft-fail-multiple-asks: FAIL score 84/100 grade B decision HOLD
+  categories: fact_accuracy 30/30, personalisation 15/15, deliverability 12/20, readability 10/10, cta 2/10, compliance 15/15
+  [major] link to unapproved domain: calendly.example.invalid
+      fix: Approve the domain on the row or remove the link.
+  [major] 4 different asks in one email, pick one
+  Score 84/100, grade B. 0 blocker(s), 2 major, 0 minor. Weakest category: cta (2/10). Send gate: HOLD.
+
+A/B group subject-test: PASS decision SEND (variable: subject, metric: positive_reply_rate)
+  - experiment design clean, one variable moves
 
 Exit code: 1 if any draft fails, so a send step can stop on FAIL.
 exit:1
 
 $ python3 -m unittest discover -v
-test_allowed_number_and_price_terms_pass_when_source_allows (test_validator.TestValidator.test_allowed_number_and_price_terms_pass_when_source_allows) ... ok
-test_clean_draft_passes (test_validator.TestValidator.test_clean_draft_passes) ... ok
-test_empty_text_fails_closed (test_validator.TestValidator.test_empty_text_fails_closed) ... ok
-test_invented_number_verified_email_and_price_fail (test_validator.TestValidator.test_invented_number_verified_email_and_price_fail) ... ok
-test_invented_signal_fails (test_validator.TestValidator.test_invented_signal_fails) ... ok
-test_missing_claim_fails_closed (test_validator.TestValidator.test_missing_claim_fails_closed) ... ok
-test_missing_source_field_fails_closed (test_validator.TestValidator.test_missing_source_field_fails_closed) ... ok
-test_unsupported_number_word_fails (test_validator.TestValidator.test_unsupported_number_word_fails) ... ok
+test_acronyms_are_not_caps_shouting (test_validator.TestDeliverability.test_acronyms_are_not_caps_shouting) ... ok
+test_authentication_failure_blocks (test_validator.TestDeliverability.test_authentication_failure_blocks) ... ok
+test_from_domain_must_align (test_validator.TestDeliverability.test_from_domain_must_align) ... ok
+test_invalid_email_status_blocks (test_validator.TestDeliverability.test_invalid_email_status_blocks) ... ok
+test_link_text_href_mismatch_fails (test_validator.TestDeliverability.test_link_text_href_mismatch_fails) ... ok
+test_mailbox_cap_and_warmup_checked (test_validator.TestDeliverability.test_mailbox_cap_and_warmup_checked) ... ok
+test_role_inbox_and_catch_all_flagged (test_validator.TestDeliverability.test_role_inbox_and_catch_all_flagged) ... ok
+test_spammy_draft_fails_on_multiple_rules (test_validator.TestDeliverability.test_spammy_draft_fails_on_multiple_rules) ... ok
+test_unapproved_link_domain_fails (test_validator.TestDeliverability.test_unapproved_link_domain_fails) ... ok
+test_all_dummy_fail_drafts_fail (test_validator.TestFactAccuracy.test_all_dummy_fail_drafts_fail) ... ok
+test_all_dummy_pass_drafts_pass (test_validator.TestFactAccuracy.test_all_dummy_pass_drafts_pass) ... ok
+test_allowed_terms_pass_when_source_allows (test_validator.TestFactAccuracy.test_allowed_terms_pass_when_source_allows) ... ok
+test_approved_proof_passes_that_rule (test_validator.TestFactAccuracy.test_approved_proof_passes_that_rule) ... ok
+test_clean_draft_passes_at_100 (test_validator.TestFactAccuracy.test_clean_draft_passes_at_100) ... ok
+test_competitor_mention_needs_approval (test_validator.TestFactAccuracy.test_competitor_mention_needs_approval) ... ok
+test_empty_text_fails_closed (test_validator.TestFactAccuracy.test_empty_text_fails_closed) ... ok
+test_future_signal_fails (test_validator.TestFactAccuracy.test_future_signal_fails) ... ok
+test_invented_number_and_price_fail (test_validator.TestFactAccuracy.test_invented_number_and_price_fail) ... ok
+test_invented_signal_fails (test_validator.TestFactAccuracy.test_invented_signal_fails) ... ok
+test_missing_claim_fails_closed (test_validator.TestFactAccuracy.test_missing_claim_fails_closed) ... ok
+test_missing_source_field_fails_closed (test_validator.TestFactAccuracy.test_missing_source_field_fails_closed) ... ok
+test_percentage_and_multiplier_numbers_checked (test_validator.TestFactAccuracy.test_percentage_and_multiplier_numbers_checked) ... ok
+test_proof_claim_without_approved_proof_fails (test_validator.TestFactAccuracy.test_proof_claim_without_approved_proof_fails) ... ok
+test_stale_signal_fails (test_validator.TestFactAccuracy.test_stale_signal_fails) ... ok
+test_tool_not_in_stack_fails (test_validator.TestFactAccuracy.test_tool_not_in_stack_fails) ... ok
+test_unknown_claim_field_fails (test_validator.TestFactAccuracy.test_unknown_claim_field_fails) ... ok
+test_unsupported_date_in_prose_fails (test_validator.TestFactAccuracy.test_unsupported_date_in_prose_fails) ... ok
+test_unsupported_number_word_fails (test_validator.TestFactAccuracy.test_unsupported_number_word_fails) ... ok
+test_verified_email_claim_needs_verified_row (test_validator.TestFactAccuracy.test_verified_email_claim_needs_verified_row) ... ok
+test_each_token_syntax_caught (test_validator.TestPersonalisation.test_each_token_syntax_caught) ... ok
+test_generic_flattery_deducts (test_validator.TestPersonalisation.test_generic_flattery_deducts) ... ok
+test_greeting_name_mismatch_fails (test_validator.TestPersonalisation.test_greeting_name_mismatch_fails) ... ok
+test_signal_must_be_referenced (test_validator.TestPersonalisation.test_signal_must_be_referenced) ... ok
+test_token_value_mismatch_fails (test_validator.TestPersonalisation.test_token_value_mismatch_fails) ... ok
+test_unresolved_tokens_fail (test_validator.TestPersonalisation.test_unresolved_tokens_fail) ... ok
+test_fake_prior_contact_on_first_touch_fails (test_validator.TestReadabilityCtaCompliance.test_fake_prior_contact_on_first_touch_fails) ... ok
+test_findings_are_explainable (test_validator.TestReadabilityCtaCompliance.test_findings_are_explainable) ... ok
+test_long_draft_without_cta_fails (test_validator.TestReadabilityCtaCompliance.test_long_draft_without_cta_fails) ... ok
+test_missing_opt_out_fails (test_validator.TestReadabilityCtaCompliance.test_missing_opt_out_fails) ... ok
+test_missing_subject_fails (test_validator.TestReadabilityCtaCompliance.test_missing_subject_fails) ... ok
+test_multiple_asks_fail (test_validator.TestReadabilityCtaCompliance.test_multiple_asks_fail) ... ok
+test_scoring_rubric_sums_to_100 (test_validator.TestReadabilityCtaCompliance.test_scoring_rubric_sums_to_100) ... ok
+test_suppressed_recipient_blocks_clean_copy (test_validator.TestReadabilityCtaCompliance.test_suppressed_recipient_blocks_clean_copy) ... ok
+test_clean_subject_test_passes (test_validator.TestVariants.test_clean_subject_test_passes) ... ok
+test_identical_variants_fail (test_validator.TestVariants.test_identical_variants_fail) ... ok
+test_open_rate_winner_metric_rejected (test_validator.TestVariants.test_open_rate_winner_metric_rejected) ... ok
+test_small_sample_flagged (test_validator.TestVariants.test_small_sample_flagged) ... ok
+test_split_must_sum_to_100 (test_validator.TestVariants.test_split_must_sum_to_100) ... ok
+test_two_variables_moving_fails (test_validator.TestVariants.test_two_variables_moving_fails) ... ok
+test_variants_must_share_facts (test_validator.TestVariants.test_variants_must_share_facts) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.002s
+Ran 50 tests in 0.119s
 
 OK

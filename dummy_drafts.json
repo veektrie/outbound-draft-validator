@@ -1,8 +1,10 @@
 [
   {
-    "id": "draft-pass",
+    "id": "draft-pass-hiring-a",
     "row_id": "dummy-row-1",
-    "text": "Maya, saw ExampleCo Demo is hiring platform engineers, 3 open roles noted on 2026-12-01. Worth a short look at how teams keep that signal tied to a record?",
+    "subject": "ExampleCo platform hiring",
+    "text": "Hi Maya, saw ExampleCo Demo is hiring platform engineers, with 3 open roles noted on 2026-12-01. That usually means the signal sits in a spreadsheet while reps work from memory. We map hiring signals to named accounts and owners in HubSpot, so follow-up has a record. Worth a short look at how that map would read for ExampleCo Demo?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
     "claims": {
       "company": "ExampleCo Demo",
       "domain": "exampleco.invalid",
@@ -10,12 +12,81 @@
       "signal_date": "2026-12-01",
       "person_name": "Maya Demo",
       "person_title": "Head of Platform"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid",
+    "variant_group": "subject-test",
+    "test_variable": "subject",
+    "winner_metric": "positive_reply_rate",
+    "planned_sample": 600,
+    "split_pct": 50,
+    "tokens": {
+      "first_name": "Maya",
+      "company": "ExampleCo Demo"
     }
+  },
+  {
+    "id": "draft-pass-hiring-b",
+    "row_id": "dummy-row-1",
+    "subject": "Platform roles at ExampleCo",
+    "text": "Hi Maya, saw ExampleCo Demo is hiring platform engineers, with 3 open roles noted on 2026-12-01. That usually means the signal sits in a spreadsheet while reps work from memory. We map hiring signals to named accounts and owners in HubSpot, so follow-up has a record. Worth a short look at how that map would read for ExampleCo Demo?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "ExampleCo Demo",
+      "domain": "exampleco.invalid",
+      "signal_type": "hiring platform engineers",
+      "signal_date": "2026-12-01",
+      "person_name": "Maya Demo",
+      "person_title": "Head of Platform"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid",
+    "variant_group": "subject-test",
+    "test_variable": "subject",
+    "winner_metric": "positive_reply_rate",
+    "planned_sample": 600,
+    "split_pct": 50
+  },
+  {
+    "id": "draft-pass-funding",
+    "row_id": "dummy-row-2",
+    "subject": "Ledgerly funding and pipeline",
+    "text": "Hi Tunde, saw the funding round announced at Ledgerly Demo on 2026-12-05. Fresh capital usually brings a pipeline target before the hiring plan lands. We build the account list from buying signals, then route replies to named owners in HubSpot. Open to a short call on how that sequence would run at Ledgerly Demo?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "Ledgerly Demo",
+      "domain": "ledgerly.invalid",
+      "signal_type": "funding round announced",
+      "signal_date": "2026-12-05",
+      "person_name": "Tunde Demo",
+      "person_title": "VP Revenue"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
+  },
+  {
+    "id": "draft-pass-tech-adoption",
+    "row_id": "dummy-row-3",
+    "subject": "Cartloop CRM move",
+    "text": "Hi Sara, saw Cartloop Demo adopted HubSpot as crm on 2026-11-28. A CRM move is where enrichment fields and reply routing either get designed or get improvised. We set the field map before volume starts, so signals land on the right record. Worth a short look at the field map we would propose for Cartloop Demo?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "Cartloop Demo",
+      "domain": "cartloop.invalid",
+      "signal_type": "adopted hubspot as crm",
+      "signal_date": "2026-11-28",
+      "person_name": "Sara Demo",
+      "person_title": "Head of Growth"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
   },
   {
     "id": "draft-fail-invented-signal",
     "row_id": "dummy-row-1",
-    "text": "Maya, congrats to ExampleCo Demo on the funding round in March. Teams usually rebuild outbound right after a raise.",
+    "subject": "ExampleCo news",
+    "text": "Hi Maya, congrats to ExampleCo Demo on the funding round. Teams usually rebuild outbound right after a raise. Worth a short look?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
     "claims": {
       "company": "ExampleCo Demo",
       "domain": "exampleco.invalid",
@@ -23,12 +94,16 @@
       "signal_date": "2026-03-01",
       "person_name": "Maya Demo",
       "person_title": "Head of Platform"
-    }
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
   },
   {
     "id": "draft-fail-invented-number",
     "row_id": "dummy-row-1",
-    "text": "Maya, with ExampleCo Demo at 240 employees and a verified email on file, I can send the teardown price today.",
+    "subject": "ExampleCo growth",
+    "text": "Hi Maya, with ExampleCo Demo at 240 employees, I can send the teardown price today. Worth a short look at the hiring platform engineers signal?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
     "claims": {
       "company": "ExampleCo Demo",
       "domain": "exampleco.invalid",
@@ -36,6 +111,144 @@
       "signal_date": "2026-12-01",
       "person_name": "Maya Demo",
       "person_title": "Head of Platform"
-    }
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
+  },
+  {
+    "id": "draft-fail-unresolved-token",
+    "row_id": "dummy-row-2",
+    "subject": "{{company}} pipeline",
+    "text": "Hi {{first_name}}, saw the funding round announced at Ledgerly Demo. We help teams like yours turn signals into pipeline. Worth a short look, [First Name]?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "Ledgerly Demo",
+      "domain": "ledgerly.invalid",
+      "signal_type": "funding round announced",
+      "signal_date": "2026-12-05",
+      "person_name": "Tunde Demo",
+      "person_title": "VP Revenue"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
+  },
+  {
+    "id": "draft-fail-spammy-fake-re",
+    "row_id": "dummy-row-6",
+    "subject": "Re: URGENT limited time offer!!!",
+    "text": "Hi Liam, ACT NOW. This guaranteed special promotion expires soon, click here to buy now. Freightway Demo has a new vp of sales started, so this is your last chance. See https://bit.ly/demo-link for the incredible deal. Interested?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "Freightway Demo",
+      "domain": "freightway.invalid",
+      "signal_type": "new vp of sales started",
+      "signal_date": "2026-12-03",
+      "person_name": "Liam Demo",
+      "person_title": "VP of Sales"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
+  },
+  {
+    "id": "draft-fail-long-no-cta",
+    "row_id": "dummy-row-1",
+    "subject": "ExampleCo outbound notes",
+    "text": "Hi Maya, saw ExampleCo Demo is hiring platform engineers and the team keeps growing. Outbound quality depends on clean data, clear ownership, honest claims, careful timing, and a record that every rep can trust when the account moves between teams and tools. Outbound quality depends on clean data, clear ownership, honest claims, careful timing, and a record that every rep can trust when the account moves between teams and tools. Outbound quality depends on clean data, clear ownership, honest claims, careful timing, and a record that every rep can trust when the account moves between teams and tools. Outbound quality depends on clean data, clear ownership, honest claims, careful timing, and a record that every rep can trust when the account moves between teams and tools. Outbound quality depends on clean data, clear ownership, honest claims, careful timing, and a record that every rep can trust when the account moves between teams and tools. Outbound quality depends on clean data, clear ownership, honest claims, careful timing, and a record that every rep can trust when the account moves between teams and tools. Outbound quality depends on clean data, clear ownership, honest claims, careful timing, and a record that every rep can trust when the account moves between teams and tools.",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "ExampleCo Demo",
+      "domain": "exampleco.invalid",
+      "signal_type": "hiring platform engineers",
+      "signal_date": "2026-12-01",
+      "person_name": "Maya Demo",
+      "person_title": "Head of Platform"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
+  },
+  {
+    "id": "draft-fail-missing-footer",
+    "row_id": "dummy-row-3",
+    "subject": "Cartloop field map",
+    "text": "Hi Sara, saw Cartloop Demo adopted HubSpot as crm on 2026-11-28. Field design decides whether replies route cleanly or pile up unowned. Worth a short look at the map?",
+    "footer": "Alex Demo",
+    "claims": {
+      "company": "Cartloop Demo",
+      "domain": "cartloop.invalid",
+      "signal_type": "adopted hubspot as crm",
+      "signal_date": "2026-11-28",
+      "person_name": "Sara Demo",
+      "person_title": "Head of Growth"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
+  },
+  {
+    "id": "draft-fail-suppressed",
+    "row_id": "dummy-row-4",
+    "subject": "Oldlead hiring",
+    "text": "Hi Peter, saw Oldlead Demo is hiring account executives, with 2 open roles noted on 2026-12-02. We map hiring signals to owners before outreach starts. Worth a short look at the map for Oldlead Demo?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "Oldlead Demo",
+      "domain": "oldlead.invalid",
+      "signal_type": "hiring account executives",
+      "signal_date": "2026-12-02",
+      "person_name": "Peter Demo",
+      "person_title": "Sales Director"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
+  },
+  {
+    "id": "draft-fail-stale-role-inbox",
+    "row_id": "dummy-row-5",
+    "subject": "StaleCo Lagos office",
+    "text": "Hi Ngozi, saw StaleCo Demo opened a lagos office on 2026-08-01. A new office usually means new territory rules and new account owners. Worth a short look at how routing would work for StaleCo Demo?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "StaleCo Demo",
+      "domain": "staleco.invalid",
+      "signal_type": "opened a lagos office",
+      "signal_date": "2026-08-01",
+      "person_name": "Ngozi Demo",
+      "person_title": "Operations Lead"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
+  },
+  {
+    "id": "draft-fail-flattery-proof-tool",
+    "row_id": "dummy-row-6",
+    "subject": "Freightway sales leadership",
+    "text": "Hi Liam, hope this email finds you well. Love what you are doing at Freightway Demo, such impressive growth since the new vp of sales started. Teams like yours see a 40% increase after moving to Salesforce. Worth a short look?",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "Freightway Demo",
+      "domain": "freightway.invalid",
+      "signal_type": "new vp of sales started",
+      "signal_date": "2026-12-03",
+      "person_name": "Liam Demo",
+      "person_title": "VP of Sales"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
+  },
+  {
+    "id": "draft-fail-multiple-asks",
+    "row_id": "dummy-row-2",
+    "subject": "Ledgerly next steps",
+    "text": "Hi Tunde, saw the funding round announced at Ledgerly Demo on 2026-12-05. Worth a short look at the account map? Open to a short call this week? Book a demo here: https://calendly.example.invalid/demo and reply with your thoughts.",
+    "footer": "Alex Demo, Strata Demo, 1 Demo Street, Lagos. Not interested? Reply and I will close the loop.",
+    "claims": {
+      "company": "Ledgerly Demo",
+      "domain": "ledgerly.invalid",
+      "signal_type": "funding round announced",
+      "signal_date": "2026-12-05",
+      "person_name": "Tunde Demo",
+      "person_title": "VP Revenue"
+    },
+    "touch_number": 1,
+    "from_domain": "send.strata-demo.invalid"
   }
 ]
