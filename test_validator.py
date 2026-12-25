@@ -43,7 +43,8 @@ class TestFactAccuracy(unittest.TestCase):
             if draft_id.startswith("draft-fail"):
                 result = validate(ROWS[draft["row_id"]], draft)
                 self.assertEqual(result["status"], "FAIL", draft_id)
-                self.assertEqual(result["decision"], "HOLD", draft_id)
+                self.assertIn(result["decision"],
+                          ("HOLD_REWRITE", "BLOCK_DO_NOT_SEND"), draft_id)
 
     def test_invented_signal_fails(self):
         result = validate(ROW, DRAFTS["draft-fail-invented-signal"])
@@ -282,8 +283,7 @@ class TestReadabilityCtaCompliance(unittest.TestCase):
 
     def test_scoring_rubric_sums_to_100(self):
         self.assertEqual(sum(CATEGORY_MAX.values()), 100)
-        result = validate(ROW, DRAFTS["draft-fail-spammy-fake-re"]
-                          if False else PASS)
+        result = validate(ROW, PASS)
         self.assertEqual(sum(result["category_scores"].values()), result["score"])
 
     def test_findings_are_explainable(self):

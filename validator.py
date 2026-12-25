@@ -29,6 +29,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
+from commercial import assess as _commercial_assess
+
 CATEGORY_MAX = {
     "fact_accuracy": 30,
     "personalisation": 15,
@@ -80,6 +82,7 @@ KNOWN_TOOLS = [
     "salesforce", "hubspot", "clay", "apollo", "smartlead", "instantly",
     "salesloft", "marketo", "pardot", "snowflake", "segment",
     "clearbit", "zoominfo", "sales navigator", "pipedrive", "attio",
+    "gong", "outreach", "lemlist", "chili piper", "drift", "intercom",
 ]
 
 SHORTENER_DOMAINS = {
@@ -115,7 +118,7 @@ CTA_PATTERNS = [
 
 TOKEN_PATTERNS = [
     r"\{\{[^}]+\}\}",          # {{first_name}}
-    r"\{[a-z][a-z0-9_]*\}",    # {first_name}
+    r"\{[A-Za-z][A-Za-z0-9_]*\}",  # {first_name} and {FirstName}
     r"%[A-Z][A-Z0-9_]+%",      # %FIRSTNAME%
     r"\[[A-Z][A-Za-z ]{1,30}\]",  # [Company Name]
     r"\bTODO\b", r"\bTBD\b", r"\bXXX+\b", r"lorem ipsum",
@@ -126,6 +129,69 @@ STOPWORDS = {
     "the", "and", "for", "with", "from", "into", "their", "they",
     "this", "that", "over", "under", "after", "before",
 }
+
+
+def truthy(value):
+    """Clay and CSV exports send booleans as strings. "false" is not consent."""
+    if isinstance(value, str):
+        return value.strip().lower() in ("true", "yes", "1", "y")
+    return bool(value)
+
+
+def as_number(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return value
+    if isinstance(value, str):
+        try:
+            return float(value.replace(",", ""))
+        except ValueError:
+            return None
+    return None
+
+
+def allowed_number_set(row):
+    raw = row.get("allowed_numbers")
+    if raw is None:
+        return set()
+    if isinstance(raw, (int, float, str)):
+        raw = [raw]
+    out = set()
+    for item in raw:
+        number = as_number(item)
+        if number is not None:
+            out.add(str(int(number)) if float(number).is_integer() else str(number))
+    return out
+
+
+# Strong event language in prose must be supported by the signal. Claims
+# matching the row is not enough: a drafting agent can keep the structured
+# claims clean and invent the event in the sentence a human actually reads.
+EVENT_PATTERNS = {
+    "funding": r"series [a-e]\b|funding round|seed round|raised (?:\$|usd|capital)|closed (?:a|its|the) [^.]{0,30}round",
+    "leadership_departure": r"resigned|stepped down|departed|left the (?:company|business)",
+    "leadership_appointment": r"new (?:vp|chief|head|director)|appointed|joined as",
+    "acquisition": r"\bacquired\b|acquisition|merged with",
+    "layoffs": r"layoffs|laid off|job cuts",
+    "product_launch": r"\blaunched\b|just shipped|new product",
+    "office_expansion": r"opened [^.]{0,30}office|new office|expanding into|expansion into",
+    "hiring_surge": r"hiring \d|\d+ open roles|doubling the team",
+}
+EVENT_SIGNAL_WORDS = {
+    "funding": ("funding", "raised", "series", "seed"),
+    "leadership_departure": ("resigned", "departed", "stepped down"),
+    "leadership_appointment": ("appointed", "new vp", "new chief", "new head", "joined"),
+    "acquisition": ("acquired", "acquisition", "merged"),
+    "layoffs": ("layoffs", "laid off"),
+    "product_launch": ("launched", "launch", "shipped"),
+    "office_expansion": ("office", "expanding", "expansion"),
+    "hiring_surge": ("hiring", "open roles"),
+}
+
+MONTHS = {name: i + 1 for i, name in enumerate((
+    "january", "february", "march", "april", "may", "june", "july",
+    "august", "september", "october", "november", "december"))}
 
 
 def norm(value):
@@ -166,11 +232,72 @@ def parse_date(value):
         return None
 
 
+# Default fix per rule, used when a call site does not pass a specific one.
+# No finding ships without an action a rep or an agent can take.
+RULE_FIXES = {
+    "person_in_body": "Name the person, or the draft reads as a blast.",
+    "signal_not_future": "Correct the signal date or hold the draft until it lands.",
+    "signal_freshness": "Refresh the signal or frame it as history.",
+    "dates_supported": "Use the signal date or an approved date, or cut the date.",
+    "verified_email_claim": "Verify the address on the row or drop the claim.",
+    "competitor_mentions_approved": "Approve the competitor mention on the row or cut it.",
+    "token_known": "Map the token to a source field or remove it.",
+    "token_value_matches": "Re-merge the token from the source row.",
+    "greeting_name_matches": "Greet the person named on the source row.",
+    "spam_triggers": "Cut promotional language, write like a person.",
+    "caps_ratio": "Drop the shouting, sentence case throughout.",
+    "punctuation": "One exclamation mark at most, usually none.",
+    "emoji": "Remove emoji from a cold first touch.",
+    "link_text_matches_href": "Make the visible link text match the destination.",
+    "link_count": "Keep at most two links, one is usually enough.",
+    "plain_text_body": "Send plain text, strip the markup.",
+    "no_first_touch_attachment": "Remove the attachment, offer the asset instead.",
+    "authentication_aligned": "Fix authentication before any copy review matters.",
+    "authentication_known": "Record SPF, DKIM, and DMARC state on the row.",
+    "mailbox_warm": "Finish warm-up before this mailbox carries volume.",
+    "mailbox_volume_cap": "Cut planned volume to the mailbox daily cap or add mailboxes.",
+    "from_domain_aligned": "Send from the approved sending domain.",
+    "person_not_role_inbox": "Find a named person at the account.",
+    "not_disposable_address": "Remove the disposable address from the list.",
+    "email_status_sendable": "Verify or remove the address before sending.",
+    "subject_present": "Write a subject that names the signal.",
+    "subject_length": "Keep the subject inside mobile truncation length.",
+    "subject_punctuation": "Drop the exclamation mark from the subject.",
+    "body_length": "Cut to one observation, one implication, one ask.",
+    "sentence_load": "Split long sentences so the draft scans on a phone.",
+    "reading_ease": "Shorten sentences and cut dense phrasing.",
+    "paragraph_breaks": "Break the body into short paragraphs.",
+    "single_cta": "Keep exactly one ask.",
+    "cta_friction": "Ask for a short look, not a long meeting, on first touch.",
+    "cta_value": "Replace bump language with new value or do not send.",
+    "lawful_basis_recorded": "Record the lawful basis before the contact enters a sequence.",
+    "consent_recorded": "Record consent or remove the contact.",
+    "postal_address_present": "Add the postal address to the footer.",
+    "sender_identified": "Name the sender in the draft or footer.",
+    "no_fake_prior_contact": "Remove the prior-contact claim from a first touch.",
+    "no_surveillance_claim": "Never tell a prospect they were tracked.",
+    "body_present": "Draft the body before the send gate.",
+    "variant_count": "Build at least two variants or run no test.",
+    "winner_metric_declared": "Declare the winner metric before sending.",
+    "winner_metric_sound": "Use positive reply rate as the winner metric.",
+    "split_sums_to_100": "Make variant splits sum to 100.",
+    "sample_size": "Plan enough sends per variant or do not call a winner.",
+    "variants_same_facts": "Hold claims identical across variants.",
+    "variants_distinct": "Change the declared variable enough to measure.",
+    "test_variable_moves": "Change the declared test variable between variants.",
+    "one_variable_only": "Hold every other component constant.",
+    "body_held_constant": "Hold the body constant outside the declared variable.",
+    "event_language_supported": "Use the source signal or drop the event claim.",
+    "send_state_complete": "Complete the send-state fields on the row, fail closed.",
+}
+
+
 class Findings:
     def __init__(self):
         self.items = []
 
     def add(self, rule, category, severity, points, message, evidence="", fix=""):
+        fix = fix or RULE_FIXES.get(rule, "")
         self.items.append({
             "rule": rule,
             "category": category,
@@ -214,6 +341,29 @@ def check_facts(row, draft, text, subject, f):
                       evidence=str(claims[field]),
                       fix="Use the source row value or drop the claim.")
 
+    # Fail closed on send state. A missing suppression flag is not the same
+    # as not suppressed, and a missing reference date disables freshness.
+    for field in ("suppressed", "opted_out"):
+        if field not in row:
+            f.blocker("send_state_complete", "compliance",
+                      f"source row missing {field}, fail closed",
+                      fix="Record suppression state on every row before drafting.")
+    if not row.get("lawful_basis"):
+        f.major("lawful_basis_recorded", "compliance",
+                "no lawful basis recorded for this contact")
+    if not row.get("email"):
+        f.major("send_state_complete", "deliverability",
+                "source row missing recipient email, fail closed",
+                fix="Record the recipient email on the row.")
+    if not row.get("email_status"):
+        f.major("send_state_complete", "deliverability",
+                "source row missing email verification status, fail closed",
+                fix="Verify the address and record the status on the row.")
+    if not (draft.get("send_date") or row.get("reference_date")):
+        f.major("send_state_complete", "fact_accuracy",
+                "no send or reference date, signal freshness cannot be checked",
+                fix="Record the reference date on the row.")
+
     unknown_claims = sorted(set(claims) - set(REQUIRED_ROW_FIELDS))
     if unknown_claims:
         f.major("no_unknown_claims", "fact_accuracy",
@@ -248,12 +398,36 @@ def check_facts(row, draft, text, subject, f):
                     f"signal is {age} days old, freshness is weakening")
 
     # Numbers: digits, percentages, multipliers and currency all count.
-    allowed = {str(n) for n in row.get("allowed_numbers", [])}
+    allowed = allowed_number_set(row)
     allowed_dates = {str(row.get("signal_date", ""))}
     allowed_dates |= {str(d) for d in row.get("allowed_dates", [])}
+    allowed_month_days = set()
+    for value in allowed_dates:
+        parsed = parse_date(value)
+        if parsed:
+            allowed_month_days.add((parsed.month, parsed.day))
     scan = full
     for d in allowed_dates:
         scan = scan.replace(d, " ")
+    # Natural dates ("1 December", "December 1") are how people write. They
+    # are checked against the same allowed dates, then removed from the
+    # number scan so the day is not double-counted as an unsupported figure.
+    natural = []
+    for match in re.finditer(
+            r"\b(\d{1,2})\s+(" + "|".join(MONTHS) + r")\b", norm(scan)):
+        natural.append((MONTHS[match.group(2)], int(match.group(1))))
+    for match in re.finditer(
+            r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2})\b", norm(scan)):
+        natural.append((MONTHS[match.group(1)], int(match.group(2))))
+    bad_natural = sorted({f"{m}/{d}" for m, d in natural
+                          if (m, d) not in allowed_month_days})
+    if bad_natural:
+        f.blocker("dates_supported", "fact_accuracy",
+                  "unsupported date(s) in draft text: " + ", ".join(bad_natural))
+    scan = re.sub(r"\b\d{1,2}\s+(?:" + "|".join(MONTHS) + r")\b", " ",
+                  scan, flags=re.I)
+    scan = re.sub(r"\b(?:" + "|".join(MONTHS) + r")\s+\d{1,2}\b", " ",
+                  scan, flags=re.I)
     found = set(re.findall(r"\d+(?:\.\d+)?", scan))
     unsupported = sorted(found - allowed, key=lambda n: float(n))
     if unsupported:
@@ -267,8 +441,13 @@ def check_facts(row, draft, text, subject, f):
             allowed_ints.add(int(float(n)))
         except ValueError:
             pass
+    # "one place" and "one step" are idiom, not a numeric claim. Strip the
+    # idiomatic phrases, then check remaining number words as claims.
+    idiom_free = re.sub(
+        r"\bone (place|step|record|look|thing|view|owner|map|ask)\b",
+        " ", nfull)
     word_hits = sorted({
-        w for w in re.findall(r"[a-z]+", nfull)
+        w for w in re.findall(r"[a-z]+", idiom_free)
         if w in NUMBER_WORDS and NUMBER_WORDS[w] not in allowed_ints
     })
     if word_hits:
@@ -284,12 +463,15 @@ def check_facts(row, draft, text, subject, f):
                   "unsupported date(s) in draft text: " + ", ".join(bad_dates))
 
     if re.search(r"verified (email|address)|email is verified", nfull) \
-            and not row.get("email_verified"):
+            and not truthy(row.get("email_verified")):
         f.blocker("verified_email_claim", "fact_accuracy",
                   "draft claims a verified email, source row says not verified")
 
-    if not row.get("price_terms_allowed"):
-        hits = [t for t in PRICE_TERMS if t in nfull]
+    if not truthy(row.get("price_terms_allowed")):
+        # Word boundaries matter: "fee" inside "feel" is not a price claim.
+        hits = [t for t in PRICE_TERMS
+                if (t in full if t == "$"
+                    else re.search(r"\b" + re.escape(t) + r"(?:s|es)?\b", nfull))]
         if hits:
             f.blocker("commercial_terms_approved", "fact_accuracy",
                       "price or teardown term not allowed by source row: "
@@ -304,8 +486,18 @@ def check_facts(row, draft, text, subject, f):
         r"guarantee", r"#1\b", r"number one", r"proven results",
         r"customers (see|get|report)",
     ]
+    # Superlatives are unverifiable even with approved proof on the row.
+    # One approved case study does not unlock "guaranteed".
+    superlatives = [p for p in (r"guarantee", r"#1\b", r"number one",
+                                r"proven results")
+                    if re.search(p, nfull)]
+    if superlatives:
+        f.major("proof_claims_supported", "fact_accuracy",
+                "unverifiable superlative claim in draft text",
+                evidence=", ".join(superlatives),
+                fix="Cut the superlative, state the approved proof plainly.")
     proof_hits = [p for p in proof_patterns if re.search(p, nfull)]
-    if proof_hits and not row.get("allowed_proof"):
+    if proof_hits and not row.get("allowed_proof") and not superlatives:
         f.major("proof_claims_supported", "fact_accuracy",
                 "proof or outcome claim with no approved proof on the source row",
                 evidence=", ".join(proof_hits),
@@ -314,14 +506,26 @@ def check_facts(row, draft, text, subject, f):
     # Tool mentions are stack claims. Naming a tool the row does not list
     # tells the prospect you know their stack when you do not.
     stack = {norm(t) for t in row.get("tech_stack", [])}
+    # Tool names are proper nouns. Matching case-insensitively flags
+    # ordinary words: "by segment" is not a claim about Segment.
     mentioned = [t for t in KNOWN_TOOLS
-                 if re.search(r"\b" + re.escape(t) + r"\b", nfull)]
+                 if re.search(r"\b" + re.escape(t.title()) + r"\b", full)
+                 or re.search(r"\b" + re.escape(t.upper()) + r"\b", full)]
     unsupported_tools = [t for t in mentioned if t not in stack]
     if unsupported_tools:
         f.major("tech_stack_supported", "fact_accuracy",
                 "tool(s) mentioned but not in source row tech stack: "
                 + ", ".join(unsupported_tools),
                 fix="Verify the stack on the row before naming tools.")
+
+    signal_text = norm(row.get("signal_type", ""))
+    for event, pattern in EVENT_PATTERNS.items():
+        if re.search(pattern, nfull) and not any(
+                word in signal_text for word in EVENT_SIGNAL_WORDS[event]):
+            f.blocker("event_language_supported", "fact_accuracy",
+                      f"draft prose claims a {event.replace('_', ' ')} event "
+                      "the source signal does not support",
+                      fix="Use the source signal or drop the event claim.")
 
     allowed_competitors = {norm(c) for c in row.get("allowed_competitors", [])}
     for competitor in row.get("competitors", []):
@@ -333,7 +537,9 @@ def check_facts(row, draft, text, subject, f):
 # ------------------------------------------------------- personalisation checks
 
 def check_personalisation(row, draft, text, subject, f):
-    full = subject + "\n" + text
+    # The footer is part of the email a human reads. Tokens and shorteners
+    # hide there too, so it is scanned with the body.
+    full = subject + "\n" + text + "\n" + (draft.get("footer", "") or "")
     ntext = norm(text)
 
     for pattern in TOKEN_PATTERNS:
@@ -365,7 +571,7 @@ def check_personalisation(row, draft, text, subject, f):
             f.blocker("token_value_matches", "personalisation",
                       f"token {token!r} merged as {value!r}, source row says {expected!r}")
 
-    greeting = re.match(r"\s*(hi|hello|hey)\s+([A-Za-z]+)", text, re.I)
+    greeting = re.match(r"\s*(hi|hello|hey)\s+([A-Za-zÀ-ÖØ-öø-ÿ'’-]+)", text, re.I)
     if greeting and row.get("person_name"):
         expected_first = norm(row["person_name"].split()[0])
         if norm(greeting.group(2)) != expected_first:
@@ -490,21 +696,24 @@ def check_deliverability(row, draft, text, subject, f):
             f.major("authentication_aligned", "deliverability",
                     "DMARC is not passing for the sending domain")
     else:
-        f.minor("authentication_known", "deliverability",
+        f.major("authentication_known", "deliverability",
                 "source row carries no SPF, DKIM, DMARC state, gate is blind",
-                points=2)
+                fix="Record authentication state on the row, fail closed.")
 
     mailbox = row.get("mailbox") or {}
-    if mailbox:
-        if mailbox.get("warmup_complete") is False:
+    if not mailbox:
+        f.major("send_state_complete", "deliverability",
+                "source row carries no mailbox state, fail closed",
+                fix="Record warm-up, daily cap, and planned volume on the row.")
+    else:
+        if not truthy(mailbox.get("warmup_complete")):
             f.major("mailbox_warm", "deliverability",
                     "sending mailbox warm-up is not complete")
-        cap = mailbox.get("daily_cap")
-        planned = mailbox.get("planned_volume")
-        if isinstance(cap, (int, float)) and isinstance(planned, (int, float)) \
-                and planned > cap:
+        cap = as_number(mailbox.get("daily_cap"))
+        planned = as_number(mailbox.get("planned_volume"))
+        if cap is not None and planned is not None and planned > cap:
             f.major("mailbox_volume_cap", "deliverability",
-                    f"planned volume {planned} exceeds mailbox daily cap {cap}")
+                    f"planned volume {planned:g} exceeds mailbox daily cap {cap:g}")
 
     sending_domain = norm(row.get("sending_domain", ""))
     from_domain = norm(draft.get("from_domain", ""))
@@ -545,18 +754,20 @@ def check_readability(row, draft, text, subject, f):
     metrics = {}
     body_words = words(text)
     metrics["body_word_count"] = len(body_words)
-    if not subject.strip():
+    if not subject.strip() and draft.get("touch_number", 1) == 1:
         f.major("subject_present", "readability", "draft has no subject line")
     else:
         metrics["subject_char_count"] = len(subject)
         if len(subject) > 60:
             f.minor("subject_length", "readability",
                     f"subject is {len(subject)} characters, over the 60 character "
-                    "mobile truncation point", points=2)
+                    "mobile truncation point", points=2,
+                    fix="Shorten the subject to name the signal plainly.")
         elif len(subject) < 8:
             f.minor("subject_length", "readability",
                     "subject is under 8 characters, too thin to earn the open",
-                    points=2)
+                    points=2,
+                    fix="Lengthen the subject to name the signal.")
         if subject.strip().endswith("!"):
             f.minor("subject_punctuation", "readability",
                     "subject ends with an exclamation mark", points=2)
@@ -568,11 +779,12 @@ def check_readability(row, draft, text, subject, f):
     elif len(body_words) > 125:
         f.minor("body_length", "readability",
                 f"body is {len(body_words)} words, past the 125 word sweet spot",
-                points=2)
+                points=2, fix="Trim toward one observation and one ask.")
     elif 0 < len(body_words) < 25:
         f.minor("body_length", "readability",
                 f"body is only {len(body_words)} words, too thin to carry a signal",
-                points=2)
+                points=2,
+                fix="Add the specific observation and its implication.")
 
     ss = sentences(text)
     if ss and body_words:
@@ -637,14 +849,22 @@ def check_compliance(row, draft, text, subject, footer, f):
     full = subject + "\n" + text + "\n" + footer
     nfull = norm(full)
 
-    if row.get("suppressed") or row.get("opted_out") or row.get("do_not_contact"):
+    if truthy(row.get("suppressed")) or truthy(row.get("opted_out")) \
+            or truthy(row.get("do_not_contact")):
         f.blocker("not_suppressed", "compliance",
                   "recipient is suppressed or has opted out, do not send",
                   fix="Suppression beats every other signal. Remove and log.")
-    if "lawful_basis" in row and not row.get("lawful_basis"):
-        f.major("lawful_basis_recorded", "compliance",
-                "no lawful basis recorded for this contact")
-    if row.get("consent_required") and not row.get("consent_recorded"):
+    # Jurisdiction is a send input. Germany generally requires prior
+    # consent for cold email, B2B included, so legitimate interest alone
+    # does not clear a German row.
+    consent_regions = {"germany", "austria"}
+    if norm(row.get("region", "")) in consent_regions \
+            and not truthy(row.get("consent_recorded")):
+        f.blocker("consent_recorded", "compliance",
+                  f"region {row.get('region')} generally requires prior "
+                  "consent for cold email and none is recorded")
+    elif truthy(row.get("consent_required")) \
+            and not truthy(row.get("consent_recorded")):
         f.blocker("consent_recorded", "compliance",
                   "consent is required for this contact and none is recorded")
 
@@ -660,14 +880,16 @@ def check_compliance(row, draft, text, subject, footer, f):
         re.search(r"\b\d{1,5}\s+[a-z ]+(street|st|road|rd|avenue|ave|lane|ln)\b",
                   norm(footer)))
     if not has_address:
-        f.minor("postal_address_present", "compliance",
-                "no postal address in the footer", points=3)
+        f.major("postal_address_present", "compliance",
+                "no postal address in the footer")
     sender = norm(row.get("sender_name", ""))
     if sender and sender not in nfull:
         f.minor("sender_identified", "compliance",
                 "sender name does not appear in the draft or footer", points=2)
 
-    if re.match(r"\s*(re|fwd?)\s*:", norm(subject)):
+    # Re: on a later touch is threading. Re: on touch one is a fake thread.
+    if draft.get("touch_number", 1) == 1 and \
+            re.match(r"\s*(re|fwd?)\s*:", norm(subject)):
         f.blocker("no_fake_thread_subject", "compliance",
                   "subject fakes a reply thread with Re: or Fwd:",
                   fix="Earn the open honestly, fake threads burn trust and domains.")
@@ -744,7 +966,7 @@ def validate(row, draft):
                        f"({category_scores[weakest]}/{CATEGORY_MAX[weakest]}). "
                        "Send gate: HOLD.")
 
-    return {
+    result = {
         "id": draft.get("id", "unnamed-draft"),
         "status": "PASS" if passed else "FAIL",
         "decision": "SEND" if passed else "HOLD",
@@ -758,6 +980,15 @@ def validate(row, draft):
         "metrics": metrics,
         "explanation": explanation,
     }
+    # Commercial layer: reply risk, brand risk, deliverability cost, fix
+    # priority, and the send tier. Value orders the fix queue. It never
+    # overrides the gate.
+    result["commercial"] = _commercial_assess(row, result)
+    result["decision_tier"] = result["commercial"]["decision_tier"]
+    # The decision field is the tier, so an integration reading one field
+    # cannot send a minor-fix draft unfixed by mistake.
+    result["decision"] = result["decision_tier"]
+    return result
 
 
 # ------------------------------------------------------------------ A/B variants
@@ -780,7 +1011,7 @@ def _components(draft):
 
 
 def validate_variants(row, variants, test_variable=None, winner_metric=None,
-                      min_sample_per_variant=200, planned_sample=None):
+                      min_sample_per_variant=1000, planned_sample=None):
     """Validate an A/B set: each variant alone, then the experiment design.
 
     A clean test changes one variable. If subject, opening and CTA all move,
@@ -796,7 +1027,8 @@ def validate_variants(row, variants, test_variable=None, winner_metric=None,
         f.minor("winner_metric_declared", "cta",
                 "no winner metric declared, decide before sending, not after",
                 points=2)
-    elif norm(winner_metric) in ("open_rate", "opens"):
+    elif norm(winner_metric).replace(" ", "_").replace("-", "_") \
+            in ("open_rate", "opens", "open"):
         f.major("winner_metric_sound", "cta",
                 "open rate is a weak winner metric under Apple Mail Privacy "
                 "Protection, use positive reply rate")
@@ -811,7 +1043,9 @@ def validate_variants(row, variants, test_variable=None, winner_metric=None,
         if per_variant < min_sample_per_variant:
             f.minor("sample_size", "cta",
                     f"planned {per_variant:.0f} sends per variant is under the "
-                    f"{min_sample_per_variant} floor, result will be noise",
+                    f"{min_sample_per_variant} floor. At typical positive "
+                    "reply rates, a smaller test cannot separate signal "
+                    "from noise",
                     points=2)
 
     claims_sets = [json.dumps(v.get("claims", {}), sort_keys=True) for v in variants]
@@ -850,6 +1084,18 @@ def validate_variants(row, variants, test_variable=None, winner_metric=None,
                     "more than the declared variable changes: "
                     + ", ".join(extra)
                     + ", the result will not isolate the cause")
+        # The body outside the declared variable must also stay constant.
+        # A subject test whose middle paragraph quietly changes is two
+        # tests wearing one label.
+        def held_body(component):
+            body = component["body"]
+            if test_variable in ("opening", "cta") and component[test_variable]:
+                body = body.replace(component[test_variable], "", 1)
+            return re.sub(r"\s+", " ", body).strip()
+        if len({held_body(c) for c in components}) > 1:
+            f.major("body_held_constant", "cta",
+                    "body copy changes outside the declared test variable, "
+                    "the result will not isolate the cause")
 
     failed = [r for r in results if r["status"] == "FAIL"]
     blockers = [i for i in f.items if i["severity"] == "blocker"]

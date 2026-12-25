@@ -1,0 +1,928 @@
+{
+ "label": "synthetic dummy data only, labels known by construction, not a real-world accuracy claim",
+ "rows": 455,
+ "drafts": 720,
+ "manifest": {
+  "label": "synthetic dummy dataset, invented companies and people, .invalid domains, no client data",
+  "seed": 20261225,
+  "accounts": 360,
+  "rows": 455,
+  "drafts": 720,
+  "expected_status_counts": {
+   "PASS": 402,
+   "FAIL": 318
+  },
+  "defect_counts": {
+   "attachment_reference": 8,
+   "auth_fail": 9,
+   "bump_language": 8,
+   "caps_shouting": 9,
+   "catch_all_domain": 9,
+   "clean": 360,
+   "competitor_unapproved": 8,
+   "consent_missing": 9,
+   "emoji_heavy": 8,
+   "fake_prior_contact": 9,
+   "fake_re_subject": 9,
+   "future_signal": 8,
+   "generic_flattery": 9,
+   "greeting_mismatch": 9,
+   "invalid_email": 8,
+   "invented_event_prose": 8,
+   "invented_number": 9,
+   "invented_signal_claim": 8,
+   "link_shortener": 9,
+   "long_body": 8,
+   "long_subject": 8,
+   "mailbox_not_warm": 9,
+   "missing_claim": 9,
+   "missing_subject": 8,
+   "multiple_cta": 9,
+   "no_cta": 8,
+   "no_lawful_basis": 8,
+   "no_opt_out": 8,
+   "no_signal_reference": 9,
+   "price_unapproved": 9,
+   "proof_unapproved": 9,
+   "role_inbox": 9,
+   "spam_copy": 9,
+   "stale_signal": 9,
+   "suppressed_recipient": 9,
+   "surveillance_claim": 9,
+   "token_value_mismatch": 9,
+   "too_many_links": 9,
+   "tool_not_in_stack": 9,
+   "unapproved_link": 8,
+   "unknown_claim": 8,
+   "unresolved_token": 8,
+   "volume_over_cap": 8
+  },
+  "industries": {
+   "B2B SaaS": 56,
+   "HR technology": 58,
+   "climate software": 57,
+   "cybersecurity": 58,
+   "ecommerce infrastructure": 55,
+   "fintech payments": 59,
+   "healthtech": 55,
+   "logistics software": 57
+  },
+  "signal_types": {
+   "adopted hubspot for pipeline reporting": 59,
+   "compliance deadline approaching for reporting": 51,
+   "expanding into European markets": 61,
+   "funding round announced": 60,
+   "hiring platform engineers": 61,
+   "launched payments product for marketplaces": 50,
+   "new VP of Sales appointed": 62,
+   "support ticket volume rising": 51
+  },
+  "seniorities": {
+   "c_level": 90,
+   "director": 91,
+   "ic": 90,
+   "manager": 92,
+   "vp": 92
+  },
+  "account_tiers": {
+   "enterprise": 154,
+   "mid_market": 153,
+   "smb": 148
+  },
+  "regions": {
+   "Germany": 86,
+   "Nigeria": 90,
+   "Singapore": 87,
+   "United Kingdom": 94,
+   "United States": 98
+  },
+  "defect_catalogue": {
+   "invented_number": "FAIL",
+   "invented_signal_claim": "FAIL",
+   "invented_event_prose": "FAIL",
+   "price_unapproved": "FAIL",
+   "proof_unapproved": "FAIL",
+   "tool_not_in_stack": "FAIL",
+   "competitor_unapproved": "FAIL",
+   "unresolved_token": "FAIL",
+   "token_value_mismatch": "FAIL",
+   "greeting_mismatch": "FAIL",
+   "no_signal_reference": "FAIL",
+   "spam_copy": "FAIL",
+   "fake_re_subject": "FAIL",
+   "link_shortener": "FAIL",
+   "unapproved_link": "FAIL",
+   "too_many_links": "FAIL",
+   "attachment_reference": "FAIL",
+   "auth_fail": "FAIL",
+   "mailbox_not_warm": "FAIL",
+   "volume_over_cap": "FAIL",
+   "role_inbox": "FAIL",
+   "invalid_email": "FAIL",
+   "stale_signal": "FAIL",
+   "future_signal": "FAIL",
+   "suppressed_recipient": "FAIL",
+   "no_opt_out": "FAIL",
+   "no_cta": "FAIL",
+   "multiple_cta": "FAIL",
+   "long_body": "FAIL",
+   "fake_prior_contact": "FAIL",
+   "surveillance_claim": "FAIL",
+   "no_lawful_basis": "FAIL",
+   "consent_missing": "FAIL",
+   "missing_subject": "FAIL",
+   "caps_shouting": "FAIL",
+   "missing_claim": "FAIL",
+   "unknown_claim": "FAIL",
+   "generic_flattery": "PASS",
+   "catch_all_domain": "PASS",
+   "bump_language": "PASS",
+   "emoji_heavy": "PASS",
+   "long_subject": "PASS"
+  }
+ },
+ "confusion": {
+  "labelled_fail_caught": 318,
+  "labelled_pass_held": 0,
+  "labelled_fail_sent": 0,
+  "labelled_pass_sent": 402,
+  "fail_detection_rate": 1.0,
+  "clean_pass_rate": 1.0
+ },
+ "decision_tiers": {
+  "BLOCK_DO_NOT_SEND": 130,
+  "HOLD_REWRITE": 188,
+  "SEND": 360,
+  "SEND_AFTER_MINOR_FIXES": 42
+ },
+ "per_defect": {
+  "attachment_reference": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 92.0
+  },
+  "auth_fail": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 85.0
+  },
+  "bump_language": {
+   "drafts": 8,
+   "expected": "PASS",
+   "label_match": 8,
+   "mean_score": 97.0
+  },
+  "caps_shouting": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "catch_all_domain": {
+   "drafts": 9,
+   "expected": "PASS",
+   "label_match": 9,
+   "mean_score": 98.0
+  },
+  "clean": {
+   "drafts": 360,
+   "expected": "PASS",
+   "label_match": 360,
+   "mean_score": 100.0
+  },
+  "competitor_unapproved": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 92.0
+  },
+  "consent_missing": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 85.0
+  },
+  "emoji_heavy": {
+   "drafts": 8,
+   "expected": "PASS",
+   "label_match": 8,
+   "mean_score": 98.0
+  },
+  "fake_prior_contact": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "fake_re_subject": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 85.0
+  },
+  "future_signal": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 85.0
+  },
+  "generic_flattery": {
+   "drafts": 9,
+   "expected": "PASS",
+   "label_match": 9,
+   "mean_score": 96.0
+  },
+  "greeting_mismatch": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 77.0
+  },
+  "invalid_email": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 85.0
+  },
+  "invented_event_prose": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 84.8
+  },
+  "invented_number": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 85.0
+  },
+  "invented_signal_claim": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 85.0
+  },
+  "link_shortener": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 85.0
+  },
+  "long_body": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 90.0
+  },
+  "long_subject": {
+   "drafts": 8,
+   "expected": "PASS",
+   "label_match": 8,
+   "mean_score": 98.0
+  },
+  "mailbox_not_warm": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "missing_claim": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 85.0
+  },
+  "missing_subject": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 92.0
+  },
+  "multiple_cta": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "no_cta": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 92.0
+  },
+  "no_lawful_basis": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 92.0
+  },
+  "no_opt_out": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 92.0
+  },
+  "no_signal_reference": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "price_unapproved": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 85.0
+  },
+  "proof_unapproved": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "role_inbox": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "spam_copy": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 84.0
+  },
+  "stale_signal": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "suppressed_recipient": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 85.0
+  },
+  "surveillance_claim": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "token_value_mismatch": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 85.0
+  },
+  "too_many_links": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "tool_not_in_stack": {
+   "drafts": 9,
+   "expected": "FAIL",
+   "label_match": 9,
+   "mean_score": 92.0
+  },
+  "unapproved_link": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 92.0
+  },
+  "unknown_claim": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 92.0
+  },
+  "unresolved_token": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 77.0
+  },
+  "volume_over_cap": {
+   "drafts": 8,
+   "expected": "FAIL",
+   "label_match": 8,
+   "mean_score": 92.0
+  }
+ },
+ "rule_firings": {
+  "proof_claims_supported": 18,
+  "email_status_sendable": 17,
+  "caps_ratio": 10,
+  "authentication_aligned": 9,
+  "numbers_supported": 9,
+  "commercial_terms_approved": 9,
+  "link_count": 9,
+  "no_link_shorteners": 9,
+  "claims_complete": 9,
+  "token_value_matches": 9,
+  "not_suppressed": 9,
+  "signal_referenced": 9,
+  "no_fake_thread_subject": 9,
+  "signal_freshness": 9,
+  "spam_triggers": 9,
+  "mailbox_warm": 9,
+  "person_not_role_inbox": 9,
+  "no_generic_flattery": 9,
+  "greeting_name_matches": 9,
+  "person_in_body": 9,
+  "no_fake_prior_contact": 9,
+  "single_cta": 9,
+  "tech_stack_supported": 9,
+  "consent_recorded": 9,
+  "no_surveillance_claim": 9,
+  "cta_present": 8,
+  "body_length": 8,
+  "paragraph_breaks": 8,
+  "emoji": 8,
+  "cta_value": 8,
+  "mailbox_volume_cap": 8,
+  "event_language_supported": 8,
+  "opt_out_present": 8,
+  "no_first_touch_attachment": 8,
+  "no_unknown_claims": 8,
+  "subject_present": 8,
+  "no_unresolved_tokens": 8,
+  "company_in_body": 8,
+  "link_domains_approved": 8,
+  "subject_length": 8,
+  "signal_not_future": 8,
+  "claim_matches_source": 8,
+  "competitor_mentions_approved": 8,
+  "lawful_basis_recorded": 8
+ },
+ "rules_never_fired": [
+  "authentication_known",
+  "body_held_constant",
+  "body_present",
+  "cta_friction",
+  "dates_supported",
+  "from_domain_aligned",
+  "link_text_matches_href",
+  "not_disposable_address",
+  "number_words_supported",
+  "one_variable_only",
+  "plain_text_body",
+  "postal_address_present",
+  "punctuation",
+  "reading_ease",
+  "sample_size",
+  "send_state_complete",
+  "sender_identified",
+  "sentence_load",
+  "source_row_complete",
+  "subject_punctuation",
+  "test_variable_moves",
+  "token_known",
+  "variant_count",
+  "variants_distinct",
+  "variants_same_facts",
+  "verified_email_claim",
+  "winner_metric_declared",
+  "winner_metric_sound"
+ ],
+ "segments": {
+  "industry": {
+   "B2B SaaS": {
+    "drafts": 90,
+    "pass": 54,
+    "fail": 36,
+    "mean_score": 95.2
+   },
+   "HR technology": {
+    "drafts": 90,
+    "pass": 47,
+    "fail": 43,
+    "mean_score": 94.1
+   },
+   "climate software": {
+    "drafts": 90,
+    "pass": 54,
+    "fail": 36,
+    "mean_score": 95.4
+   },
+   "cybersecurity": {
+    "drafts": 90,
+    "pass": 47,
+    "fail": 43,
+    "mean_score": 94.3
+   },
+   "ecommerce infrastructure": {
+    "drafts": 90,
+    "pass": 53,
+    "fail": 37,
+    "mean_score": 95.2
+   },
+   "fintech payments": {
+    "drafts": 90,
+    "pass": 47,
+    "fail": 43,
+    "mean_score": 94.3
+   },
+   "healthtech": {
+    "drafts": 90,
+    "pass": 53,
+    "fail": 37,
+    "mean_score": 95.2
+   },
+   "logistics software": {
+    "drafts": 90,
+    "pass": 47,
+    "fail": 43,
+    "mean_score": 94.1
+   }
+  },
+  "signal_type": {
+   "adopted hubspot for pipeline reporting": {
+    "drafts": 96,
+    "pass": 52,
+    "fail": 44,
+    "mean_score": 94.5
+   },
+   "compliance deadline approaching for reporting": {
+    "drafts": 80,
+    "pass": 43,
+    "fail": 37,
+    "mean_score": 94.8
+   },
+   "expanding into European markets": {
+    "drafts": 96,
+    "pass": 54,
+    "fail": 42,
+    "mean_score": 94.7
+   },
+   "funding round announced": {
+    "drafts": 96,
+    "pass": 53,
+    "fail": 43,
+    "mean_score": 94.8
+   },
+   "hiring platform engineers": {
+    "drafts": 96,
+    "pass": 57,
+    "fail": 39,
+    "mean_score": 94.9
+   },
+   "launched payments product for marketplaces": {
+    "drafts": 80,
+    "pass": 46,
+    "fail": 34,
+    "mean_score": 94.7
+   },
+   "new VP of Sales appointed": {
+    "drafts": 96,
+    "pass": 54,
+    "fail": 42,
+    "mean_score": 94.9
+   },
+   "support ticket volume rising": {
+    "drafts": 80,
+    "pass": 43,
+    "fail": 37,
+    "mean_score": 94.5
+   }
+  },
+  "account_tier": {
+   "enterprise": {
+    "drafts": 242,
+    "pass": 134,
+    "fail": 108,
+    "mean_score": 94.7
+   },
+   "mid_market": {
+    "drafts": 242,
+    "pass": 136,
+    "fail": 106,
+    "mean_score": 94.8
+   },
+   "smb": {
+    "drafts": 236,
+    "pass": 132,
+    "fail": 104,
+    "mean_score": 94.7
+   }
+  },
+  "seniority": {
+   "c_level": {
+    "drafts": 144,
+    "pass": 78,
+    "fail": 66,
+    "mean_score": 94.6
+   },
+   "director": {
+    "drafts": 144,
+    "pass": 81,
+    "fail": 63,
+    "mean_score": 94.7
+   },
+   "ic": {
+    "drafts": 144,
+    "pass": 81,
+    "fail": 63,
+    "mean_score": 94.8
+   },
+   "manager": {
+    "drafts": 144,
+    "pass": 80,
+    "fail": 64,
+    "mean_score": 94.7
+   },
+   "vp": {
+    "drafts": 144,
+    "pass": 82,
+    "fail": 62,
+    "mean_score": 94.9
+   }
+  }
+ },
+ "threshold_sensitivity": [
+  {
+   "score_threshold": 50,
+   "score_only_would_send": 720,
+   "score_only_defective_sent": 318,
+   "severity_gated_would_send": 402,
+   "severity_gated_defective_sent": 0,
+   "labelled_clean_held_by_score": 0
+  },
+  {
+   "score_threshold": 60,
+   "score_only_would_send": 720,
+   "score_only_defective_sent": 318,
+   "severity_gated_would_send": 402,
+   "severity_gated_defective_sent": 0,
+   "labelled_clean_held_by_score": 0
+  },
+  {
+   "score_threshold": 70,
+   "score_only_would_send": 720,
+   "score_only_defective_sent": 318,
+   "severity_gated_would_send": 402,
+   "severity_gated_defective_sent": 0,
+   "labelled_clean_held_by_score": 0
+  },
+  {
+   "score_threshold": 75,
+   "score_only_would_send": 720,
+   "score_only_defective_sent": 318,
+   "severity_gated_would_send": 402,
+   "severity_gated_defective_sent": 0,
+   "labelled_clean_held_by_score": 0
+  },
+  {
+   "score_threshold": 80,
+   "score_only_would_send": 703,
+   "score_only_defective_sent": 301,
+   "severity_gated_would_send": 402,
+   "severity_gated_defective_sent": 0,
+   "labelled_clean_held_by_score": 0
+  },
+  {
+   "score_threshold": 90,
+   "score_only_would_send": 581,
+   "score_only_defective_sent": 179,
+   "severity_gated_would_send": 402,
+   "severity_gated_defective_sent": 0,
+   "labelled_clean_held_by_score": 0
+  }
+ ],
+ "ab_variant_checks": {
+  "clean_subject_tests": 60,
+  "clean_subject_tests_passed": 60,
+  "broken_two_variable_tests": 60,
+  "broken_two_variable_tests_caught": 60
+ },
+ "commercial_aggregates_illustrative": {
+  "held_drafts": 318,
+  "estimated_fix_minutes_total": 5195,
+  "estimated_fix_cost_usd_total": 3896.25,
+  "send_anyway_cost_usd_total": 32823.21,
+  "labelled_clean_held": 0,
+  "false_hold_cost_usd_illustrative": 0,
+  "removal_queue_size": 18,
+  "note": "illustrative dummy unit costs from commercial.py, replace with internal figures before operational use"
+ },
+ "fix_queue_top_10": [
+  {
+   "draft_id": "syn-draft-0010-no_signal_reference",
+   "company": "Harbour Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 92,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.333,
+   "top_fix": "Open on the specific signal, not a generic opener.",
+   "action": "FIX"
+  },
+  {
+   "draft_id": "syn-draft-0040-competitor_unapproved",
+   "company": "Northloop Labs Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 92,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.333,
+   "top_fix": "Approve the competitor mention on the row or cut it.",
+   "action": "FIX"
+  },
+  {
+   "draft_id": "syn-draft-0075-unknown_claim",
+   "company": "Vertex Labs Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 92,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.333,
+   "top_fix": "Add the field to the source row or remove the claim.",
+   "action": "FIX"
+  },
+  {
+   "draft_id": "syn-draft-0100-role_inbox",
+   "company": "Granite Works Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 92,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.333,
+   "top_fix": "Find a named person at the account.",
+   "action": "FIX"
+  },
+  {
+   "draft_id": "syn-draft-0105-tool_not_in_stack",
+   "company": "Lantern Works Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 92,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.333,
+   "top_fix": "Verify the stack on the row before naming tools.",
+   "action": "FIX"
+  },
+  {
+   "draft_id": "syn-draft-0200-attachment_reference",
+   "company": "Northloop Health Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 92,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.333,
+   "top_fix": "Remove the attachment, offer the asset instead.",
+   "action": "FIX"
+  },
+  {
+   "draft_id": "syn-draft-0265-proof_unapproved",
+   "company": "Lantern Logistics Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 92,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.333,
+   "top_fix": "Cut the superlative, state the approved proof plainly.",
+   "action": "FIX"
+  },
+  {
+   "draft_id": "syn-draft-0330-unapproved_link",
+   "company": "Harbour Commerce Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 92,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.333,
+   "top_fix": "Approve the domain on the row or remove the link.",
+   "action": "FIX"
+  },
+  {
+   "draft_id": "syn-draft-0335-no_lawful_basis",
+   "company": "Bracken Commerce Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 92,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.333,
+   "top_fix": "Record the lawful basis before the contact enters a sequence.",
+   "action": "FIX"
+  },
+  {
+   "draft_id": "syn-draft-0235-long_body",
+   "company": "Vertex Health Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 90,
+   "decision_tier": "HOLD_REWRITE",
+   "fix_priority": 3.0,
+   "top_fix": "Cut to one observation, one implication, one ask.",
+   "action": "FIX"
+  }
+ ],
+ "send_queue_top_10": [
+  {
+   "draft_id": "syn-draft-0000-clean",
+   "company": "Northloop Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  },
+  {
+   "draft_id": "syn-draft-0001-clean",
+   "company": "Ledgerly Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "vp",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  },
+  {
+   "draft_id": "syn-draft-0002-clean",
+   "company": "Brightstack Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "director",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  },
+  {
+   "draft_id": "syn-draft-0003-clean",
+   "company": "Kitepay Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "manager",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  },
+  {
+   "draft_id": "syn-draft-0004-clean",
+   "company": "Fernway Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "ic",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  },
+  {
+   "draft_id": "syn-draft-0005-clean",
+   "company": "Octal Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "c_level",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  },
+  {
+   "draft_id": "syn-draft-0006-clean",
+   "company": "Meridian Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "vp",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  },
+  {
+   "draft_id": "syn-draft-0007-clean",
+   "company": "Copperline Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "director",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  },
+  {
+   "draft_id": "syn-draft-0008-clean",
+   "company": "Vantage Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "manager",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  },
+  {
+   "draft_id": "syn-draft-0009-clean",
+   "company": "Loomlytic Systems Demo",
+   "account_tier": "enterprise",
+   "seniority": "ic",
+   "score": 100,
+   "decision_tier": "SEND",
+   "fix_priority": 0.0,
+   "top_fix": ""
+  }
+ ]
+}
