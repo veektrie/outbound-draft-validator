@@ -2,7 +2,7 @@
 
 A scored, fail-closed send gate for agent-written outbound drafts, with a commercial risk layer on top. It checks one structured draft against one source row, the way a Clay row would feed a drafting agent before Smartlead or Instantly sends it, and returns PASS or FAIL, a 100-point score, per-category marks, a plain fix for every finding, and what sending anyway would put at risk: reply drag, brand risk, deliverability cost at planned volume, and where the draft sits in the fix queue.
 
-All data is synthetic and labelled. 455 invented source rows and 720 invented drafts across 8 industries, 8 signal types, 5 seniorities, 3 account tiers, and 5 regions, plus a 14-draft hand-built dummy set. Companies and people are invented, domains use .invalid, and no client or production claim is made anywhere in this repo.
+All data is synthetic and labelled. 1,894 invented source rows and 3,000 invented drafts across 8 industries, 8 signal types, 5 seniorities, 3 account tiers, and 5 regions, plus a 14-draft hand-built dummy set. Companies and people are invented, domains use .invalid, and no client or production claim is made anywhere in this repo.
 
 ## The problem, and what it costs
 
@@ -31,7 +31,7 @@ Every finding carries the rule name, category, severity, points deducted, the ev
 
 ## Why severity beats a score threshold
 
-Most defective drafts still score 85 or more, because one blocker in an otherwise clean draft only costs its category points. On the labelled synthetic set, a score-only gate at 75 would send all 720 drafts, including all 318 labelled defective. Even at 90 it would send 179 defective drafts. The severity gate sends 402 and holds every defective draft. That table, at six thresholds, is in `reports/evaluation_report.md`. It is the core design decision in this repo: a score ranks drafts, severity decides whether they ship.
+Most defective drafts still score 85 or more, because one blocker in an otherwise clean draft only costs its category points. On the labelled synthetic set, a score-only gate at 75 would send all 3,000 drafts, including all 1,321 labelled defective. Even at 90 it would send 749 defective drafts. The severity gate sends 1,679 and holds every defective draft. That table, at six thresholds, is in `reports/evaluation_report.md`. It is the core design decision in this repo: a score ranks drafts, severity decides whether they ship.
 
 ## The commercial layer
 
@@ -49,12 +49,12 @@ Every unit cost and risk weight is a stated, replaceable assumption in one place
 
 From `python3 evaluate.py` on the synthetic set, full report in `reports/evaluation_report.md`:
 
-- 455 rows, 720 drafts: 360 clean, 318 labelled defective across 42 defect classes, 42 minor-only defects labelled PASS on purpose.
-- Labelled FAIL caught 318 of 318. Labelled PASS sent 402 of 402, including every minor-only draft, which is the commercial call: rep time is worth more than a perfect subject line.
-- Decision tiers: SEND 360, SEND_AFTER_MINOR_FIXES 42, HOLD_REWRITE 188, BLOCK_DO_NOT_SEND 130. Suppressed and unconsented contacts (18) go to a removal queue, never the fix queue.
+- 1,894 rows, 3,000 drafts: 1,500 clean, 1,321 labelled defective across 42 defect classes, 179 minor-only defects labelled PASS on purpose.
+- Labelled FAIL caught 1,321 of 1,321. Labelled PASS sent 1,679 of 1,679, including every minor-only draft, which is the commercial call: rep time is worth more than a perfect subject line.
+- Decision tiers: SEND 1,500, SEND_AFTER_MINOR_FIXES 179, HOLD_REWRITE 785, BLOCK_DO_NOT_SEND 536. Suppressed and unconsented contacts (72) go to a removal queue, never the fix queue.
 - 44 distinct rules fired across the set. Rules that never fired are listed in the report by name, so coverage claims name their gaps. Those rules are covered by unit tests instead.
 - A/B design checks: 60 of 60 clean subject tests passed, 60 of 60 two-variable tests caught.
-- Held drafts: an estimated 5,195 fix minutes (USD 3,896 at illustrative unit costs) against a send-anyway cost proxy of USD 32,823 once brand harm and reply drag are counted alongside infrastructure exposure. The ratio is driven by the stated assumptions, which is exactly why they live in one labelled block to be replaced with internal figures.
+- Held drafts: an estimated 21,547 fix minutes (USD 16,160 at illustrative unit costs) against a send-anyway cost proxy of USD 135,789 once brand harm and reply drag are counted alongside infrastructure exposure. The ratio is driven by the stated assumptions, which is exactly why they live in one labelled block to be replaced with internal figures.
 
 Honesty note: labels are known by construction, because each defect was injected deliberately into a clean template. These numbers measure rule coverage and gate behaviour at volume. They do not measure accuracy on real outbound, and a clean-template pass rate says nothing about messy real drafts. The value is that every rule is exercised, every defect class is caught for the stated reason, and the gate behaviour is measured instead of asserted.
 
@@ -126,7 +126,7 @@ Overrides, if a team allows them, should require a named approver and land in an
 
 - `validator.py`: the gate. Six check groups, scoring, severity, explainable findings, A/B design validation, CLI over the dummy set.
 - `commercial.py`: decision tiers, reply risk, brand risk, deliverability cost at volume, fix economics, fix and send queues, threshold sensitivity. Assumptions stated in one labelled block.
-- `generate_dataset.py`: deterministic synthetic data. Same seed, same 455 rows and 720 drafts, every run. One clean draft per account plus one labelled defect draft, rotating through 42 defect classes.
+- `generate_dataset.py`: deterministic synthetic data. Same seed, same 1,894 rows and 3,000 drafts, every run. One clean draft per account plus one labelled defect draft, rotating through 42 defect classes.
 - `evaluate.py`: batch evaluation against labels. Confusion counts, per-defect results, segment tables by industry, signal, tier and seniority, rule firings, threshold sensitivity, A/B checks at volume, commercial aggregates. Writes `reports/evaluation_report.md` and `reports/evaluation_summary.json`.
 - `data/`: generated rows, drafts, and a manifest with segment and defect counts.
 - `dummy_rows.json`, `dummy_drafts.json`: the original 6-row, 14-draft hand-built set, kept as readable worked examples.

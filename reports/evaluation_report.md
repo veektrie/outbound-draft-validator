@@ -4,16 +4,16 @@ Synthetic dummy data only. Companies, people, and domains are invented, domains 
 
 ## Scale
 
-- Source rows: 455
-- Drafts evaluated: 720
+- Source rows: 1894
+- Drafts evaluated: 3000
 - Industries: 8, signal types: 8, seniorities: 5, account tiers: 3, regions: 5
 - Defect classes: 42 plus clean
 
 ## Gate behaviour against labels
 
-- Labelled FAIL caught: 318
+- Labelled FAIL caught: 1321
 - Labelled FAIL sent: 0
-- Labelled PASS sent: 402
+- Labelled PASS sent: 1679
 - Labelled PASS held: 0
 - Fail detection rate: 1.0
 - Clean pass rate: 1.0
@@ -22,58 +22,58 @@ Minor-only defects (flattery, catch-all domain, bump language, emoji, long subje
 
 ## Decision tiers
 
-- BLOCK_DO_NOT_SEND: 130
-- HOLD_REWRITE: 188
-- SEND: 360
-- SEND_AFTER_MINOR_FIXES: 42
+- BLOCK_DO_NOT_SEND: 536
+- HOLD_REWRITE: 785
+- SEND: 1500
+- SEND_AFTER_MINOR_FIXES: 179
 
 ## Per-defect results
 
 | Defect | Drafts | Expected | Label match | Mean score |
 |--------|--------|----------|-------------|------------|
-| attachment_reference | 8 | FAIL | 8 | 92.0 |
-| auth_fail | 9 | FAIL | 9 | 85.0 |
-| bump_language | 8 | PASS | 8 | 97.0 |
-| caps_shouting | 9 | FAIL | 9 | 92.0 |
-| catch_all_domain | 9 | PASS | 9 | 98.0 |
-| clean | 360 | PASS | 360 | 100.0 |
-| competitor_unapproved | 8 | FAIL | 8 | 92.0 |
-| consent_missing | 9 | FAIL | 9 | 85.0 |
-| emoji_heavy | 8 | PASS | 8 | 98.0 |
-| fake_prior_contact | 9 | FAIL | 9 | 92.0 |
-| fake_re_subject | 9 | FAIL | 9 | 85.0 |
-| future_signal | 8 | FAIL | 8 | 85.0 |
-| generic_flattery | 9 | PASS | 9 | 96.0 |
-| greeting_mismatch | 9 | FAIL | 9 | 77.0 |
-| invalid_email | 8 | FAIL | 8 | 85.0 |
-| invented_event_prose | 8 | FAIL | 8 | 84.8 |
-| invented_number | 9 | FAIL | 9 | 85.0 |
-| invented_signal_claim | 8 | FAIL | 8 | 85.0 |
-| link_shortener | 9 | FAIL | 9 | 85.0 |
-| long_body | 8 | FAIL | 8 | 90.0 |
-| long_subject | 8 | PASS | 8 | 98.0 |
-| mailbox_not_warm | 9 | FAIL | 9 | 92.0 |
-| missing_claim | 9 | FAIL | 9 | 85.0 |
-| missing_subject | 8 | FAIL | 8 | 92.0 |
-| multiple_cta | 9 | FAIL | 9 | 92.0 |
-| no_cta | 8 | FAIL | 8 | 92.0 |
-| no_lawful_basis | 8 | FAIL | 8 | 92.0 |
-| no_opt_out | 8 | FAIL | 8 | 92.0 |
-| no_signal_reference | 9 | FAIL | 9 | 92.0 |
-| price_unapproved | 9 | FAIL | 9 | 85.0 |
-| proof_unapproved | 9 | FAIL | 9 | 92.0 |
-| role_inbox | 9 | FAIL | 9 | 92.0 |
-| spam_copy | 9 | FAIL | 9 | 84.0 |
-| stale_signal | 9 | FAIL | 9 | 92.0 |
-| suppressed_recipient | 9 | FAIL | 9 | 85.0 |
-| surveillance_claim | 9 | FAIL | 9 | 92.0 |
-| token_value_mismatch | 9 | FAIL | 9 | 85.0 |
-| too_many_links | 9 | FAIL | 9 | 92.0 |
-| tool_not_in_stack | 9 | FAIL | 9 | 92.0 |
-| unapproved_link | 8 | FAIL | 8 | 92.0 |
-| unknown_claim | 8 | FAIL | 8 | 92.0 |
-| unresolved_token | 8 | FAIL | 8 | 77.0 |
-| volume_over_cap | 8 | FAIL | 8 | 92.0 |
+| attachment_reference | 35 | FAIL | 35 | 92.0 |
+| auth_fail | 36 | FAIL | 36 | 85.0 |
+| bump_language | 36 | PASS | 36 | 97.0 |
+| caps_shouting | 36 | FAIL | 36 | 92.0 |
+| catch_all_domain | 36 | PASS | 36 | 98.0 |
+| clean | 1500 | PASS | 1500 | 100.0 |
+| competitor_unapproved | 35 | FAIL | 35 | 92.0 |
+| consent_missing | 36 | FAIL | 36 | 85.0 |
+| emoji_heavy | 36 | PASS | 36 | 98.0 |
+| fake_prior_contact | 36 | FAIL | 36 | 92.0 |
+| fake_re_subject | 36 | FAIL | 36 | 85.0 |
+| future_signal | 35 | FAIL | 35 | 85.0 |
+| generic_flattery | 36 | PASS | 36 | 96.0 |
+| greeting_mismatch | 36 | FAIL | 36 | 77.0 |
+| invalid_email | 36 | FAIL | 36 | 85.0 |
+| invented_event_prose | 35 | FAIL | 35 | 84.7 |
+| invented_number | 36 | FAIL | 36 | 85.0 |
+| invented_signal_claim | 35 | FAIL | 35 | 85.0 |
+| link_shortener | 36 | FAIL | 36 | 85.0 |
+| long_body | 36 | FAIL | 36 | 90.0 |
+| long_subject | 35 | PASS | 35 | 98.0 |
+| mailbox_not_warm | 36 | FAIL | 36 | 92.0 |
+| missing_claim | 36 | FAIL | 36 | 85.0 |
+| missing_subject | 35 | FAIL | 35 | 92.0 |
+| multiple_cta | 36 | FAIL | 36 | 92.0 |
+| no_cta | 36 | FAIL | 36 | 92.0 |
+| no_lawful_basis | 35 | FAIL | 35 | 92.0 |
+| no_opt_out | 35 | FAIL | 35 | 92.0 |
+| no_signal_reference | 36 | FAIL | 36 | 92.0 |
+| price_unapproved | 36 | FAIL | 36 | 85.0 |
+| proof_unapproved | 36 | FAIL | 36 | 92.0 |
+| role_inbox | 36 | FAIL | 36 | 92.0 |
+| spam_copy | 36 | FAIL | 36 | 84.0 |
+| stale_signal | 36 | FAIL | 36 | 92.0 |
+| suppressed_recipient | 36 | FAIL | 36 | 85.0 |
+| surveillance_claim | 36 | FAIL | 36 | 92.0 |
+| token_value_mismatch | 36 | FAIL | 36 | 85.0 |
+| too_many_links | 36 | FAIL | 36 | 92.0 |
+| tool_not_in_stack | 36 | FAIL | 36 | 92.0 |
+| unapproved_link | 35 | FAIL | 35 | 92.0 |
+| unknown_claim | 35 | FAIL | 35 | 92.0 |
+| unresolved_token | 35 | FAIL | 35 | 77.0 |
+| volume_over_cap | 36 | FAIL | 36 | 92.0 |
 
 ## Threshold sensitivity: why severity beats score alone
 
@@ -81,12 +81,12 @@ Most defective drafts still score 85 or more, because one blocker in an otherwis
 
 | Score threshold | Score-only sends | Defective sent (score-only) | Severity-gated sends | Defective sent (gated) | Clean held by score |
 |-----------------|------------------|--------------------------|----------------------|---------------------|---------------------|
-| 50 | 720 | 318 | 402 | 0 | 0 |
-| 60 | 720 | 318 | 402 | 0 | 0 |
-| 70 | 720 | 318 | 402 | 0 | 0 |
-| 75 | 720 | 318 | 402 | 0 | 0 |
-| 80 | 703 | 301 | 402 | 0 | 0 |
-| 90 | 581 | 179 | 402 | 0 | 0 |
+| 50 | 3000 | 1321 | 1679 | 0 | 0 |
+| 60 | 3000 | 1321 | 1679 | 0 | 0 |
+| 70 | 3000 | 1321 | 1679 | 0 | 0 |
+| 75 | 3000 | 1321 | 1679 | 0 | 0 |
+| 80 | 2929 | 1250 | 1679 | 0 | 0 |
+| 90 | 2428 | 749 | 1679 | 0 | 0 |
 
 ## A/B variant design checks
 
@@ -95,10 +95,10 @@ Most defective drafts still score 85 or more, because one blocker in an otherwis
 
 ## Commercial aggregates (illustrative dummy unit costs)
 
-- Held drafts: 318
-- Estimated fix time: 5195 minutes
-- Estimated fix cost: USD 3896.25
-- Send-anyway deliverability cost proxy: USD 32823.21
+- Held drafts: 1321
+- Estimated fix time: 21547 minutes
+- Estimated fix cost: USD 16160.25
+- Send-anyway deliverability cost proxy: USD 135789.26
 
 Unit costs live in commercial.py as stated assumptions. Replace them with internal reply, bounce, complaint, and mailbox figures before using any of this operationally.
 
@@ -115,7 +115,7 @@ Value at stake times defect load, discounted by fix time. Account value orders t
 - syn-draft-0265-proof_unapproved (Lantern Logistics Demo, enterprise, c_level) priority 3.333, score 92: Cut the superlative, state the approved proof plainly.
 - syn-draft-0330-unapproved_link (Harbour Commerce Demo, enterprise, c_level) priority 3.333, score 92: Approve the domain on the row or remove the link.
 - syn-draft-0335-no_lawful_basis (Bracken Commerce Demo, enterprise, c_level) priority 3.333, score 92: Record the lawful basis before the contact enters a sequence.
-- syn-draft-0235-long_body (Vertex Health Demo, enterprise, c_level) priority 3.0, score 90: Cut to one observation, one implication, one ask.
+- syn-draft-0365-volume_over_cap (Octal People Demo, enterprise, c_level) priority 3.333, score 92: Cut planned volume to the mailbox daily cap or add mailboxes.
 
 ## Rules that never fired in this evaluation
 
@@ -152,47 +152,47 @@ Listed so coverage claims name their gaps. These rules are covered by unit tests
 
 ## Rule firings
 
-- proof_claims_supported: 18
-- email_status_sendable: 17
-- caps_ratio: 10
-- authentication_aligned: 9
-- numbers_supported: 9
-- commercial_terms_approved: 9
-- link_count: 9
-- no_link_shorteners: 9
-- claims_complete: 9
-- token_value_matches: 9
-- not_suppressed: 9
-- signal_referenced: 9
-- no_fake_thread_subject: 9
-- signal_freshness: 9
-- spam_triggers: 9
-- mailbox_warm: 9
-- person_not_role_inbox: 9
-- no_generic_flattery: 9
-- greeting_name_matches: 9
-- person_in_body: 9
-- no_fake_prior_contact: 9
-- single_cta: 9
-- tech_stack_supported: 9
-- consent_recorded: 9
-- no_surveillance_claim: 9
-- cta_present: 8
-- body_length: 8
-- paragraph_breaks: 8
-- emoji: 8
-- cta_value: 8
-- mailbox_volume_cap: 8
-- event_language_supported: 8
-- opt_out_present: 8
-- no_first_touch_attachment: 8
-- no_unknown_claims: 8
-- subject_present: 8
-- no_unresolved_tokens: 8
-- company_in_body: 8
-- link_domains_approved: 8
-- subject_length: 8
-- signal_not_future: 8
-- claim_matches_source: 8
-- competitor_mentions_approved: 8
-- lawful_basis_recorded: 8
+- email_status_sendable: 72
+- proof_claims_supported: 72
+- caps_ratio: 41
+- authentication_aligned: 36
+- numbers_supported: 36
+- commercial_terms_approved: 36
+- link_count: 36
+- no_link_shorteners: 36
+- claims_complete: 36
+- token_value_matches: 36
+- not_suppressed: 36
+- signal_referenced: 36
+- no_fake_thread_subject: 36
+- signal_freshness: 36
+- spam_triggers: 36
+- mailbox_warm: 36
+- person_not_role_inbox: 36
+- no_generic_flattery: 36
+- greeting_name_matches: 36
+- person_in_body: 36
+- no_fake_prior_contact: 36
+- single_cta: 36
+- tech_stack_supported: 36
+- consent_recorded: 36
+- no_surveillance_claim: 36
+- cta_present: 36
+- body_length: 36
+- paragraph_breaks: 36
+- emoji: 36
+- cta_value: 36
+- mailbox_volume_cap: 36
+- event_language_supported: 35
+- opt_out_present: 35
+- no_first_touch_attachment: 35
+- no_unknown_claims: 35
+- subject_present: 35
+- no_unresolved_tokens: 35
+- company_in_body: 35
+- link_domains_approved: 35
+- subject_length: 35
+- signal_not_future: 35
+- claim_matches_source: 35
+- competitor_mentions_approved: 35
+- lawful_basis_recorded: 35

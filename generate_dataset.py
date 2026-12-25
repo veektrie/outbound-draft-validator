@@ -19,7 +19,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 SEED = 20261225
-ACCOUNT_COUNT = 360
+ACCOUNT_COUNT = 1500
 REFERENCE_DATE = date(2026, 12, 10)
 
 INDUSTRIES = [
@@ -149,8 +149,10 @@ ROW_STATE_DEFECTS = {
 def build_account(rng, index):
     prefix = COMPANY_PREFIX[index % len(COMPANY_PREFIX)]
     suffix = COMPANY_SUFFIX[(index // len(COMPANY_PREFIX)) % len(COMPANY_SUFFIX)]
-    company = f"{prefix} {suffix} Demo"
-    slug = f"{prefix.lower()}{suffix.lower()}demo"
+    cycle = index // (len(COMPANY_PREFIX) * len(COMPANY_SUFFIX))
+    cycle_label = f" {['', 'North', 'South', 'East', 'West'][cycle]}" if cycle else ""
+    company = f"{prefix} {suffix}{cycle_label} Demo"
+    slug = f"{prefix.lower()}{suffix.lower()}{cycle + 1 if cycle else ''}demo"
     first = FIRST_NAMES[index % len(FIRST_NAMES)]
     last = LAST_NAMES[(index // len(FIRST_NAMES)) % len(LAST_NAMES)]
     # Segment axes use different strides so they are not confounded: every

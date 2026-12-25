@@ -1,100 +1,100 @@
 {
  "label": "synthetic dummy data only, labels known by construction, not a real-world accuracy claim",
- "rows": 455,
- "drafts": 720,
+ "rows": 1894,
+ "drafts": 3000,
  "manifest": {
   "label": "synthetic dummy dataset, invented companies and people, .invalid domains, no client data",
   "seed": 20261225,
-  "accounts": 360,
-  "rows": 455,
-  "drafts": 720,
+  "accounts": 1500,
+  "rows": 1894,
+  "drafts": 3000,
   "expected_status_counts": {
-   "PASS": 402,
-   "FAIL": 318
+   "PASS": 1679,
+   "FAIL": 1321
   },
   "defect_counts": {
-   "attachment_reference": 8,
-   "auth_fail": 9,
-   "bump_language": 8,
-   "caps_shouting": 9,
-   "catch_all_domain": 9,
-   "clean": 360,
-   "competitor_unapproved": 8,
-   "consent_missing": 9,
-   "emoji_heavy": 8,
-   "fake_prior_contact": 9,
-   "fake_re_subject": 9,
-   "future_signal": 8,
-   "generic_flattery": 9,
-   "greeting_mismatch": 9,
-   "invalid_email": 8,
-   "invented_event_prose": 8,
-   "invented_number": 9,
-   "invented_signal_claim": 8,
-   "link_shortener": 9,
-   "long_body": 8,
-   "long_subject": 8,
-   "mailbox_not_warm": 9,
-   "missing_claim": 9,
-   "missing_subject": 8,
-   "multiple_cta": 9,
-   "no_cta": 8,
-   "no_lawful_basis": 8,
-   "no_opt_out": 8,
-   "no_signal_reference": 9,
-   "price_unapproved": 9,
-   "proof_unapproved": 9,
-   "role_inbox": 9,
-   "spam_copy": 9,
-   "stale_signal": 9,
-   "suppressed_recipient": 9,
-   "surveillance_claim": 9,
-   "token_value_mismatch": 9,
-   "too_many_links": 9,
-   "tool_not_in_stack": 9,
-   "unapproved_link": 8,
-   "unknown_claim": 8,
-   "unresolved_token": 8,
-   "volume_over_cap": 8
+   "attachment_reference": 35,
+   "auth_fail": 36,
+   "bump_language": 36,
+   "caps_shouting": 36,
+   "catch_all_domain": 36,
+   "clean": 1500,
+   "competitor_unapproved": 35,
+   "consent_missing": 36,
+   "emoji_heavy": 36,
+   "fake_prior_contact": 36,
+   "fake_re_subject": 36,
+   "future_signal": 35,
+   "generic_flattery": 36,
+   "greeting_mismatch": 36,
+   "invalid_email": 36,
+   "invented_event_prose": 35,
+   "invented_number": 36,
+   "invented_signal_claim": 35,
+   "link_shortener": 36,
+   "long_body": 36,
+   "long_subject": 35,
+   "mailbox_not_warm": 36,
+   "missing_claim": 36,
+   "missing_subject": 35,
+   "multiple_cta": 36,
+   "no_cta": 36,
+   "no_lawful_basis": 35,
+   "no_opt_out": 35,
+   "no_signal_reference": 36,
+   "price_unapproved": 36,
+   "proof_unapproved": 36,
+   "role_inbox": 36,
+   "spam_copy": 36,
+   "stale_signal": 36,
+   "suppressed_recipient": 36,
+   "surveillance_claim": 36,
+   "token_value_mismatch": 36,
+   "too_many_links": 36,
+   "tool_not_in_stack": 36,
+   "unapproved_link": 35,
+   "unknown_claim": 35,
+   "unresolved_token": 35,
+   "volume_over_cap": 36
   },
   "industries": {
-   "B2B SaaS": 56,
-   "HR technology": 58,
-   "climate software": 57,
-   "cybersecurity": 58,
-   "ecommerce infrastructure": 55,
-   "fintech payments": 59,
-   "healthtech": 55,
-   "logistics software": 57
+   "B2B SaaS": 233,
+   "HR technology": 241,
+   "climate software": 231,
+   "cybersecurity": 240,
+   "ecommerce infrastructure": 232,
+   "fintech payments": 242,
+   "healthtech": 233,
+   "logistics software": 242
   },
   "signal_types": {
-   "adopted hubspot for pipeline reporting": 59,
-   "compliance deadline approaching for reporting": 51,
-   "expanding into European markets": 61,
-   "funding round announced": 60,
-   "hiring platform engineers": 61,
-   "launched payments product for marketplaces": 50,
-   "new VP of Sales appointed": 62,
-   "support ticket volume rising": 51
+   "adopted hubspot for pipeline reporting": 242,
+   "compliance deadline approaching for reporting": 233,
+   "expanding into European markets": 232,
+   "funding round announced": 242,
+   "hiring platform engineers": 243,
+   "launched payments product for marketplaces": 231,
+   "new VP of Sales appointed": 238,
+   "support ticket volume rising": 233
   },
   "seniorities": {
-   "c_level": 90,
-   "director": 91,
-   "ic": 90,
-   "manager": 92,
-   "vp": 92
+   "c_level": 379,
+   "director": 380,
+   "ic": 379,
+   "manager": 378,
+   "vp": 378
   },
   "account_tiers": {
-   "enterprise": 154,
-   "mid_market": 153,
-   "smb": 148
+   "enterprise": 640,
+   "mid_market": 630,
+   "smb": 624
   },
   "regions": {
-   "Germany": 86,
-   "Nigeria": 90,
-   "Singapore": 87,
-   "United Kingdom": 94,
-   "United States": 98
+   "Germany": 376,
+   "Nigeria": 382,
+   "Singapore": 376,
+   "United Kingdom": 379,
+   "United States": 381
   },
   "defect_catalogue": {
    "invented_number": "FAIL",
@@ -142,324 +142,324 @@
   }
  },
  "confusion": {
-  "labelled_fail_caught": 318,
+  "labelled_fail_caught": 1321,
   "labelled_pass_held": 0,
   "labelled_fail_sent": 0,
-  "labelled_pass_sent": 402,
+  "labelled_pass_sent": 1679,
   "fail_detection_rate": 1.0,
   "clean_pass_rate": 1.0
  },
  "decision_tiers": {
-  "BLOCK_DO_NOT_SEND": 130,
-  "HOLD_REWRITE": 188,
-  "SEND": 360,
-  "SEND_AFTER_MINOR_FIXES": 42
+  "BLOCK_DO_NOT_SEND": 536,
+  "HOLD_REWRITE": 785,
+  "SEND": 1500,
+  "SEND_AFTER_MINOR_FIXES": 179
  },
  "per_defect": {
   "attachment_reference": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 92.0
   },
   "auth_fail": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "bump_language": {
-   "drafts": 8,
+   "drafts": 36,
    "expected": "PASS",
-   "label_match": 8,
+   "label_match": 36,
    "mean_score": 97.0
   },
   "caps_shouting": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "catch_all_domain": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "PASS",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 98.0
   },
   "clean": {
-   "drafts": 360,
+   "drafts": 1500,
    "expected": "PASS",
-   "label_match": 360,
+   "label_match": 1500,
    "mean_score": 100.0
   },
   "competitor_unapproved": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 92.0
   },
   "consent_missing": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "emoji_heavy": {
-   "drafts": 8,
+   "drafts": 36,
    "expected": "PASS",
-   "label_match": 8,
+   "label_match": 36,
    "mean_score": 98.0
   },
   "fake_prior_contact": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "fake_re_subject": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "future_signal": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 85.0
   },
   "generic_flattery": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "PASS",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 96.0
   },
   "greeting_mismatch": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 77.0
   },
   "invalid_email": {
-   "drafts": 8,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "invented_event_prose": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
-   "mean_score": 84.8
+   "label_match": 35,
+   "mean_score": 84.7
   },
   "invented_number": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "invented_signal_claim": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 85.0
   },
   "link_shortener": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "long_body": {
-   "drafts": 8,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 36,
    "mean_score": 90.0
   },
   "long_subject": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "PASS",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 98.0
   },
   "mailbox_not_warm": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "missing_claim": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "missing_subject": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 92.0
   },
   "multiple_cta": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "no_cta": {
-   "drafts": 8,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "no_lawful_basis": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 92.0
   },
   "no_opt_out": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 92.0
   },
   "no_signal_reference": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "price_unapproved": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "proof_unapproved": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "role_inbox": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "spam_copy": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 84.0
   },
   "stale_signal": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "suppressed_recipient": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "surveillance_claim": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "token_value_mismatch": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 85.0
   },
   "too_many_links": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "tool_not_in_stack": {
-   "drafts": 9,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 9,
+   "label_match": 36,
    "mean_score": 92.0
   },
   "unapproved_link": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 92.0
   },
   "unknown_claim": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 92.0
   },
   "unresolved_token": {
-   "drafts": 8,
+   "drafts": 35,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 35,
    "mean_score": 77.0
   },
   "volume_over_cap": {
-   "drafts": 8,
+   "drafts": 36,
    "expected": "FAIL",
-   "label_match": 8,
+   "label_match": 36,
    "mean_score": 92.0
   }
  },
  "rule_firings": {
-  "proof_claims_supported": 18,
-  "email_status_sendable": 17,
-  "caps_ratio": 10,
-  "authentication_aligned": 9,
-  "numbers_supported": 9,
-  "commercial_terms_approved": 9,
-  "link_count": 9,
-  "no_link_shorteners": 9,
-  "claims_complete": 9,
-  "token_value_matches": 9,
-  "not_suppressed": 9,
-  "signal_referenced": 9,
-  "no_fake_thread_subject": 9,
-  "signal_freshness": 9,
-  "spam_triggers": 9,
-  "mailbox_warm": 9,
-  "person_not_role_inbox": 9,
-  "no_generic_flattery": 9,
-  "greeting_name_matches": 9,
-  "person_in_body": 9,
-  "no_fake_prior_contact": 9,
-  "single_cta": 9,
-  "tech_stack_supported": 9,
-  "consent_recorded": 9,
-  "no_surveillance_claim": 9,
-  "cta_present": 8,
-  "body_length": 8,
-  "paragraph_breaks": 8,
-  "emoji": 8,
-  "cta_value": 8,
-  "mailbox_volume_cap": 8,
-  "event_language_supported": 8,
-  "opt_out_present": 8,
-  "no_first_touch_attachment": 8,
-  "no_unknown_claims": 8,
-  "subject_present": 8,
-  "no_unresolved_tokens": 8,
-  "company_in_body": 8,
-  "link_domains_approved": 8,
-  "subject_length": 8,
-  "signal_not_future": 8,
-  "claim_matches_source": 8,
-  "competitor_mentions_approved": 8,
-  "lawful_basis_recorded": 8
+  "email_status_sendable": 72,
+  "proof_claims_supported": 72,
+  "caps_ratio": 41,
+  "authentication_aligned": 36,
+  "numbers_supported": 36,
+  "commercial_terms_approved": 36,
+  "link_count": 36,
+  "no_link_shorteners": 36,
+  "claims_complete": 36,
+  "token_value_matches": 36,
+  "not_suppressed": 36,
+  "signal_referenced": 36,
+  "no_fake_thread_subject": 36,
+  "signal_freshness": 36,
+  "spam_triggers": 36,
+  "mailbox_warm": 36,
+  "person_not_role_inbox": 36,
+  "no_generic_flattery": 36,
+  "greeting_name_matches": 36,
+  "person_in_body": 36,
+  "no_fake_prior_contact": 36,
+  "single_cta": 36,
+  "tech_stack_supported": 36,
+  "consent_recorded": 36,
+  "no_surveillance_claim": 36,
+  "cta_present": 36,
+  "body_length": 36,
+  "paragraph_breaks": 36,
+  "emoji": 36,
+  "cta_value": 36,
+  "mailbox_volume_cap": 36,
+  "event_language_supported": 35,
+  "opt_out_present": 35,
+  "no_first_touch_attachment": 35,
+  "no_unknown_claims": 35,
+  "subject_present": 35,
+  "no_unresolved_tokens": 35,
+  "company_in_body": 35,
+  "link_domains_approved": 35,
+  "subject_length": 35,
+  "signal_not_future": 35,
+  "claim_matches_source": 35,
+  "competitor_mentions_approved": 35,
+  "lawful_basis_recorded": 35
  },
  "rules_never_fired": [
   "authentication_known",
@@ -494,203 +494,203 @@
  "segments": {
   "industry": {
    "B2B SaaS": {
-    "drafts": 90,
-    "pass": 54,
-    "fail": 36,
-    "mean_score": 95.2
+    "drafts": 376,
+    "pass": 224,
+    "fail": 152,
+    "mean_score": 95.3
    },
    "HR technology": {
-    "drafts": 90,
-    "pass": 47,
-    "fail": 43,
-    "mean_score": 94.1
+    "drafts": 374,
+    "pass": 196,
+    "fail": 178,
+    "mean_score": 94.2
    },
    "climate software": {
-    "drafts": 90,
-    "pass": 54,
-    "fail": 36,
-    "mean_score": 95.4
+    "drafts": 374,
+    "pass": 223,
+    "fail": 151,
+    "mean_score": 95.3
    },
    "cybersecurity": {
-    "drafts": 90,
-    "pass": 47,
-    "fail": 43,
+    "drafts": 374,
+    "pass": 196,
+    "fail": 178,
     "mean_score": 94.3
    },
    "ecommerce infrastructure": {
-    "drafts": 90,
-    "pass": 53,
-    "fail": 37,
-    "mean_score": 95.2
+    "drafts": 374,
+    "pass": 223,
+    "fail": 151,
+    "mean_score": 95.3
    },
    "fintech payments": {
-    "drafts": 90,
-    "pass": 47,
-    "fail": 43,
-    "mean_score": 94.3
+    "drafts": 376,
+    "pass": 197,
+    "fail": 179,
+    "mean_score": 94.2
    },
    "healthtech": {
-    "drafts": 90,
-    "pass": 53,
-    "fail": 37,
+    "drafts": 376,
+    "pass": 223,
+    "fail": 153,
     "mean_score": 95.2
    },
    "logistics software": {
-    "drafts": 90,
-    "pass": 47,
-    "fail": 43,
-    "mean_score": 94.1
+    "drafts": 376,
+    "pass": 197,
+    "fail": 179,
+    "mean_score": 94.2
    }
   },
   "signal_type": {
    "adopted hubspot for pipeline reporting": {
-    "drafts": 96,
-    "pass": 52,
-    "fail": 44,
-    "mean_score": 94.5
+    "drafts": 384,
+    "pass": 213,
+    "fail": 171,
+    "mean_score": 94.7
    },
    "compliance deadline approaching for reporting": {
-    "drafts": 80,
-    "pass": 43,
-    "fail": 37,
+    "drafts": 368,
+    "pass": 205,
+    "fail": 163,
     "mean_score": 94.8
    },
    "expanding into European markets": {
-    "drafts": 96,
-    "pass": 54,
-    "fail": 42,
-    "mean_score": 94.7
+    "drafts": 368,
+    "pass": 206,
+    "fail": 162,
+    "mean_score": 94.8
    },
    "funding round announced": {
-    "drafts": 96,
-    "pass": 53,
-    "fail": 43,
+    "drafts": 384,
+    "pass": 214,
+    "fail": 170,
     "mean_score": 94.8
    },
    "hiring platform engineers": {
-    "drafts": 96,
-    "pass": 57,
-    "fail": 39,
-    "mean_score": 94.9
-   },
-   "launched payments product for marketplaces": {
-    "drafts": 80,
-    "pass": 46,
-    "fail": 34,
+    "drafts": 384,
+    "pass": 216,
+    "fail": 168,
     "mean_score": 94.7
    },
+   "launched payments product for marketplaces": {
+    "drafts": 368,
+    "pass": 206,
+    "fail": 162,
+    "mean_score": 94.8
+   },
    "new VP of Sales appointed": {
-    "drafts": 96,
-    "pass": 54,
-    "fail": 42,
-    "mean_score": 94.9
+    "drafts": 376,
+    "pass": 213,
+    "fail": 163,
+    "mean_score": 94.8
    },
    "support ticket volume rising": {
-    "drafts": 80,
-    "pass": 43,
-    "fail": 37,
-    "mean_score": 94.5
+    "drafts": 368,
+    "pass": 206,
+    "fail": 162,
+    "mean_score": 94.8
    }
   },
   "account_tier": {
    "enterprise": {
-    "drafts": 242,
-    "pass": 134,
-    "fail": 108,
-    "mean_score": 94.7
-   },
-   "mid_market": {
-    "drafts": 242,
-    "pass": 136,
-    "fail": 106,
+    "drafts": 1012,
+    "pass": 565,
+    "fail": 447,
     "mean_score": 94.8
    },
-   "smb": {
-    "drafts": 236,
-    "pass": 132,
-    "fail": 104,
+   "mid_market": {
+    "drafts": 998,
+    "pass": 558,
+    "fail": 440,
     "mean_score": 94.7
+   },
+   "smb": {
+    "drafts": 990,
+    "pass": 556,
+    "fail": 434,
+    "mean_score": 94.8
    }
   },
   "seniority": {
    "c_level": {
-    "drafts": 144,
-    "pass": 78,
-    "fail": 66,
-    "mean_score": 94.6
-   },
-   "director": {
-    "drafts": 144,
-    "pass": 81,
-    "fail": 63,
-    "mean_score": 94.7
-   },
-   "ic": {
-    "drafts": 144,
-    "pass": 81,
-    "fail": 63,
+    "drafts": 600,
+    "pass": 335,
+    "fail": 265,
     "mean_score": 94.8
    },
+   "director": {
+    "drafts": 600,
+    "pass": 338,
+    "fail": 262,
+    "mean_score": 94.8
+   },
+   "ic": {
+    "drafts": 600,
+    "pass": 335,
+    "fail": 265,
+    "mean_score": 94.7
+   },
    "manager": {
-    "drafts": 144,
-    "pass": 80,
-    "fail": 64,
+    "drafts": 600,
+    "pass": 335,
+    "fail": 265,
     "mean_score": 94.7
    },
    "vp": {
-    "drafts": 144,
-    "pass": 82,
-    "fail": 62,
-    "mean_score": 94.9
+    "drafts": 600,
+    "pass": 336,
+    "fail": 264,
+    "mean_score": 94.8
    }
   }
  },
  "threshold_sensitivity": [
   {
    "score_threshold": 50,
-   "score_only_would_send": 720,
-   "score_only_defective_sent": 318,
-   "severity_gated_would_send": 402,
+   "score_only_would_send": 3000,
+   "score_only_defective_sent": 1321,
+   "severity_gated_would_send": 1679,
    "severity_gated_defective_sent": 0,
    "labelled_clean_held_by_score": 0
   },
   {
    "score_threshold": 60,
-   "score_only_would_send": 720,
-   "score_only_defective_sent": 318,
-   "severity_gated_would_send": 402,
+   "score_only_would_send": 3000,
+   "score_only_defective_sent": 1321,
+   "severity_gated_would_send": 1679,
    "severity_gated_defective_sent": 0,
    "labelled_clean_held_by_score": 0
   },
   {
    "score_threshold": 70,
-   "score_only_would_send": 720,
-   "score_only_defective_sent": 318,
-   "severity_gated_would_send": 402,
+   "score_only_would_send": 3000,
+   "score_only_defective_sent": 1321,
+   "severity_gated_would_send": 1679,
    "severity_gated_defective_sent": 0,
    "labelled_clean_held_by_score": 0
   },
   {
    "score_threshold": 75,
-   "score_only_would_send": 720,
-   "score_only_defective_sent": 318,
-   "severity_gated_would_send": 402,
+   "score_only_would_send": 3000,
+   "score_only_defective_sent": 1321,
+   "severity_gated_would_send": 1679,
    "severity_gated_defective_sent": 0,
    "labelled_clean_held_by_score": 0
   },
   {
    "score_threshold": 80,
-   "score_only_would_send": 703,
-   "score_only_defective_sent": 301,
-   "severity_gated_would_send": 402,
+   "score_only_would_send": 2929,
+   "score_only_defective_sent": 1250,
+   "severity_gated_would_send": 1679,
    "severity_gated_defective_sent": 0,
    "labelled_clean_held_by_score": 0
   },
   {
    "score_threshold": 90,
-   "score_only_would_send": 581,
-   "score_only_defective_sent": 179,
-   "severity_gated_would_send": 402,
+   "score_only_would_send": 2428,
+   "score_only_defective_sent": 749,
+   "severity_gated_would_send": 1679,
    "severity_gated_defective_sent": 0,
    "labelled_clean_held_by_score": 0
   }
@@ -702,13 +702,13 @@
   "broken_two_variable_tests_caught": 60
  },
  "commercial_aggregates_illustrative": {
-  "held_drafts": 318,
-  "estimated_fix_minutes_total": 5195,
-  "estimated_fix_cost_usd_total": 3896.25,
-  "send_anyway_cost_usd_total": 32823.21,
+  "held_drafts": 1321,
+  "estimated_fix_minutes_total": 21547,
+  "estimated_fix_cost_usd_total": 16160.25,
+  "send_anyway_cost_usd_total": 135789.26,
   "labelled_clean_held": 0,
   "false_hold_cost_usd_illustrative": 0,
-  "removal_queue_size": 18,
+  "removal_queue_size": 72,
   "note": "illustrative dummy unit costs from commercial.py, replace with internal figures before operational use"
  },
  "fix_queue_top_10": [
@@ -812,14 +812,14 @@
    "action": "FIX"
   },
   {
-   "draft_id": "syn-draft-0235-long_body",
-   "company": "Vertex Health Demo",
+   "draft_id": "syn-draft-0365-volume_over_cap",
+   "company": "Octal People Demo",
    "account_tier": "enterprise",
    "seniority": "c_level",
-   "score": 90,
+   "score": 92,
    "decision_tier": "HOLD_REWRITE",
-   "fix_priority": 3.0,
-   "top_fix": "Cut to one observation, one implication, one ask.",
+   "fix_priority": 3.333,
+   "top_fix": "Cut planned volume to the mailbox daily cap or add mailboxes.",
    "action": "FIX"
   }
  ],
